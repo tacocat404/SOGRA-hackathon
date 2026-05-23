@@ -65,35 +65,83 @@
         </label>
       </div>
 
+      <div class="cook-stage-row">
       <div id="stage-zone" class="stage hidden" aria-label="조리 애니메이션">
-        <div id="mw-tint" class="mw-wave-tint"></div>
+        <div class="stage-counter" aria-hidden="true"></div>
+        <div id="mw-ambient" class="mw-ambient" aria-hidden="true">
+          <div class="mw-ambient__core"></div>
+          <div class="mw-ambient__ring mw-ambient__ring--a"></div>
+          <div class="mw-ambient__ring mw-ambient__ring--b"></div>
+          <div class="mw-ambient__edge"></div>
+        </div>
+        <div id="mw-glow" class="mw-glow"></div>
+        <div id="mw-tint" class="mw-wave-tint">
+          <div class="mw-ring mw-ring--1"></div>
+          <div class="mw-ring mw-ring--2"></div>
+          <div class="mw-ring mw-ring--3"></div>
+        </div>
 
         <div id="steam-engine" class="steam-container">
-          <div class="steam-particle" style="left:10px;width:35px;height:35px;animation-delay:0s"></div>
-          <div class="steam-particle" style="left:45px;width:45px;height:45px;animation-delay:0.4s"></div>
-          <div class="steam-particle" style="left:80px;width:30px;height:30px;animation-delay:0.8s"></div>
+          <div class="steam-particle sp--1"></div>
+          <div class="steam-particle sp--2"></div>
+          <div class="steam-particle sp--3"></div>
+          <div class="steam-particle sp--4"></div>
+          <div class="steam-particle sp--5"></div>
         </div>
 
         <div id="bowl-shaker" class="bowl-container">
           <div id="bowl-anim" class="bowl-anim">
-            <div class="glass-bowl">
-              <div id="egg-liquid" class="egg-liquid"></div>
+            <div id="bowl-plate" class="bowl-anim__plate">
+            <div class="ttukbaegi" aria-label="뚝배기 (위에서 본 모습)">
+              <div class="ttukbaegi__inner">
+              <div id="egg-liquid" class="egg-liquid">
+                <div class="egg-surface" aria-hidden="true"></div>
+                <div class="egg-bubble" aria-hidden="true"></div>
+                <div class="egg-bubble egg-bubble--2" aria-hidden="true"></div>
+              </div>
               <div id="garnish-layer" class="garnish-layer">
-                <div class="green-onion" style="left:50px;top:60px"></div>
-                <div class="green-onion" style="left:120px;top:80px"></div>
-                <div class="sesame" style="left:90px;top:50px"></div>
+                <div class="green-onion g--1"></div>
+                <div class="green-onion g--2"></div>
+                <div class="sesame s--1"></div>
+                <div class="sesame s--2"></div>
+                <div class="sesame s--3"></div>
               </div>
               <div id="wrap-film" class="wrap-film">
-                WRAP
-                <div class="wrap-hole hidden" style="left:40px;top:60px"></div>
-                <div class="wrap-hole hidden" style="left:130px;top:40px"></div>
-                <div class="wrap-hole hidden" style="left:80px;top:140px"></div>
+                <span class="wrap-label">랩 밀봉</span>
+                <div class="wrap-hole hole--1 hidden"></div>
+                <div class="wrap-hole hole--2 hidden"></div>
+                <div class="wrap-hole hole--3 hidden"></div>
               </div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
 
-        <div id="spoon-tool" class="spoon-tool"></div>
+        <div id="spoon-tool" class="spoon-tool">
+          <span class="spoon-head"></span>
+        </div>
+        <div id="scoop-spoon" class="scoop-spoon hidden" aria-hidden="true">
+          <span class="spoon-head"></span>
+        </div>
+      </div>
+
+      <aside id="celebration-side" class="celebration-side hidden" aria-live="polite" aria-hidden="true">
+        <div class="celebration-side__pulse" aria-hidden="true">🎉</div>
+        <p class="celebration-side__title">조리 성공!</p>
+        <p class="celebration-side__sub">계란찜 완성</p>
+        <div class="celebration-burst" aria-hidden="true">
+          <span class="celeb-emoji celeb-emoji--1">🎉</span>
+          <span class="celeb-emoji celeb-emoji--2">🎊</span>
+          <span class="celeb-emoji celeb-emoji--3">✨</span>
+          <span class="celeb-emoji celeb-emoji--4">🥳</span>
+          <span class="celeb-emoji celeb-emoji--5">🎉</span>
+          <span class="celeb-emoji celeb-emoji--6">⭐</span>
+          <span class="celeb-emoji celeb-emoji--7">🎊</span>
+          <span class="celeb-emoji celeb-emoji--8">🔥</span>
+        </div>
+        <p class="celebration-side__cheer">맛있게 드세요!</p>
+      </aside>
       </div>
 
       <div id="timer-ui" class="timer-block hidden">
@@ -105,7 +153,7 @@
 
       <div class="quest-actions">
         <button type="button" class="btn btn-main btn-block" id="btn-next">다음 단계</button>
-        <button type="button" class="btn btn-accent btn-block hidden" id="btn-eat">식사하기</button>
+        <button type="button" class="btn btn-accent btn-block hidden" id="btn-eat">🍽️ 식사하기</button>
       </div>
     </section>
 

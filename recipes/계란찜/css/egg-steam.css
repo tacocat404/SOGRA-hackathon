@@ -79,6 +79,10 @@ a:hover {
   padding: var(--space-md) 0 var(--space-2xl);
 }
 
+.hidden {
+  display: none !important;
+}
+
 .screen.hidden {
   display: none !important;
 }
@@ -312,15 +316,228 @@ h2 {
   color: var(--text-tertiary);
 }
 
-/* Stage */
+/* Stage + 옆 축하 패널 */
+.cook-stage-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.cook-stage-row .stage {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: min(360px, 100%);
+  min-height: 280px;
+  margin: 0;
+}
+
+.celebration-side {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  flex-shrink: 0;
+  padding: var(--space-md) 10px;
+  background: linear-gradient(165deg, rgba(251, 191, 36, 0.2), rgba(249, 115, 22, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: var(--radius-md);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.celebration-side.is-active {
+  display: flex;
+  animation: celebPanelPop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes celebPanelPop {
+  0% {
+    transform: scale(0.6) rotate(-6deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.celebration-side__pulse {
+  font-size: 36px;
+  line-height: 1;
+  animation: celebPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes celebPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(-8deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(8deg);
+  }
+}
+
+.celebration-side__title {
+  margin: 8px 0 2px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fcd34d;
+  letter-spacing: -0.02em;
+}
+
+.celebration-side__sub {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.celebration-burst {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  margin: 10px 0 6px;
+}
+
+.celeb-emoji {
+  position: absolute;
+  font-size: 18px;
+  line-height: 1;
+  animation: celebFloat 1.2s ease-in-out infinite;
+}
+
+.celeb-emoji--1 {
+  left: 8%;
+  top: 10%;
+  animation-delay: 0s;
+}
+
+.celeb-emoji--2 {
+  left: 55%;
+  top: 0;
+  animation-delay: 0.15s;
+}
+
+.celeb-emoji--3 {
+  left: 30%;
+  top: 38%;
+  animation-delay: 0.3s;
+}
+
+.celeb-emoji--4 {
+  left: 70%;
+  top: 42%;
+  animation-delay: 0.1s;
+}
+
+.celeb-emoji--5 {
+  left: 5%;
+  top: 55%;
+  animation-delay: 0.45s;
+}
+
+.celeb-emoji--6 {
+  left: 42%;
+  top: 62%;
+  animation-delay: 0.25s;
+}
+
+.celeb-emoji--7 {
+  left: 78%;
+  top: 18%;
+  animation-delay: 0.55s;
+}
+
+.celeb-emoji--8 {
+  left: 62%;
+  top: 68%;
+  animation-delay: 0.35s;
+}
+
+@keyframes celebFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.15) rotate(-12deg);
+  }
+  75% {
+    transform: translateY(4px) scale(0.95) rotate(10deg);
+  }
+}
+
+.celebration-side__cheer {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-text);
+  animation: celebCheer 1s ease-in-out infinite;
+}
+
+@keyframes celebCheer {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.celebration-side.is-active .celebration-side__title {
+  animation: celebShake 0.5s ease-in-out infinite;
+}
+
+@keyframes celebShake {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.04);
+  }
+}
+
+@media (max-width: 420px) {
+  .cook-stage-row {
+    flex-direction: column;
+  }
+
+  .celebration-side.is-active {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: var(--space-sm);
+  }
+
+  .celebration-burst {
+    width: 120px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .celebration-side__pulse {
+    font-size: 28px;
+  }
+}
+
+/* ===== Stage — cooking theatre ===== */
 .stage {
   width: min(360px, 100%);
   aspect-ratio: 1;
   margin: var(--space-md) 0;
   position: relative;
-  background: var(--bg-elevated);
+  /* 위에서 본 조리대 — 중앙에 뚝배기 */
+  background:
+    radial-gradient(circle at 50% 50%, #2e3642 0%, #1c2229 48%, #12161c 100%);
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   border: 1px solid var(--line-strong);
 }
@@ -329,100 +546,777 @@ h2 {
   display: none !important;
 }
 
+.stage-counter {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.22) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.8s ease;
+}
+
+/* 전자레인지 — 무대 전체 주황 가열 */
+.stage.is-microwaving {
+  animation: stageHeatBg 1.1s ease-in-out infinite;
+  border-color: rgba(251, 146, 60, 0.55);
+  box-shadow:
+    inset 0 0 90px rgba(249, 115, 22, 0.45),
+    0 0 32px rgba(234, 88, 12, 0.35),
+    0 0 60px rgba(251, 146, 60, 0.2);
+}
+
+.stage.is-microwaving .stage-counter {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 200, 120, 0.12) 0%,
+    rgba(249, 115, 22, 0.35) 55%,
+    rgba(234, 88, 12, 0.55) 100%
+  );
+  animation: stageEdgePulse 1.1s ease-in-out infinite;
+}
+
+@keyframes stageHeatBg {
+  0%,
+  100% {
+    background: radial-gradient(
+      circle at 50% 50%,
+      #5c3d1a 0%,
+      #3d2810 38%,
+      #261a0c 72%,
+      #14100a 100%
+    );
+    filter: brightness(1);
+  }
+  50% {
+    background: radial-gradient(
+      circle at 50% 50%,
+      #a85a12 0%,
+      #7c3f0e 32%,
+      #4a2808 68%,
+      #2a1806 100%
+    );
+    filter: brightness(1.15) saturate(1.2);
+  }
+}
+
+@keyframes stageEdgePulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mw-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  overflow: hidden;
+}
+
+.mw-ambient.is-active {
+  opacity: 1;
+}
+
+.mw-ambient__core {
+  position: absolute;
+  inset: -5%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 200, 100, 0.7) 0%,
+    rgba(251, 146, 60, 0.45) 22%,
+    rgba(249, 115, 22, 0.25) 48%,
+    transparent 72%
+  );
+  animation: mwCorePulse 0.85s ease-in-out infinite;
+}
+
+@keyframes mwCorePulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.mw-ambient__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 180, 80, 0.5);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+}
+
+.mw-ambient.is-active .mw-ambient__ring--a {
+  width: 70%;
+  height: 70%;
+  animation: mwHeatRing 1.8s ease-out infinite;
+}
+
+.mw-ambient.is-active .mw-ambient__ring--b {
+  width: 70%;
+  height: 70%;
+  animation: mwHeatRing 1.8s ease-out 0.6s infinite;
+}
+
+@keyframes mwHeatRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.85;
+    border-color: rgba(255, 220, 140, 0.7);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0;
+    border-color: rgba(249, 115, 22, 0.15);
+  }
+}
+
+.mw-ambient__edge {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 160, 60, 0.35) 0deg,
+    transparent 60deg,
+    rgba(255, 140, 40, 0.3) 120deg,
+    transparent 180deg,
+    rgba(255, 170, 70, 0.35) 240deg,
+    transparent 300deg,
+    rgba(255, 160, 60, 0.35) 360deg
+  );
+  opacity: 0.5;
+  animation: mwEdgeSpin 3s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes mwEdgeSpin {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0.35;
+  }
+}
+
+/* Microwave heat — 중앙 코어 */
+.mw-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 220, 150, 0.75) 0%,
+    rgba(251, 146, 60, 0.5) 35%,
+    rgba(234, 88, 12, 0.2) 60%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 13;
+  transition: opacity 0.5s ease;
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.5);
+}
+
+.mw-glow.is-active {
+  opacity: 1;
+  animation: glowBreath 0.9s ease-in-out infinite;
+}
+
+@keyframes glowBreath {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+.mw-wave-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 180, 80, 0.15) 0%,
+    rgba(249, 115, 22, 0.08) 50%,
+    transparent 70%
+  );
+}
+
+.mw-wave-tint:not(.is-active) {
+  animation: none;
+}
+
+@keyframes mwTintFlicker {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mw-wave-tint.is-active {
+  opacity: 1;
+  animation: mwTintFlicker 0.45s ease-in-out infinite;
+}
+
+.mw-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 180, 80, 0.55);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.4);
+  opacity: 0;
+}
+
+.mw-wave-tint.is-active .mw-ring--1 {
+  width: 55%;
+  height: 55%;
+  animation: mwRipple 1.6s ease-out infinite;
+}
+
+.mw-wave-tint.is-active .mw-ring--2 {
+  width: 75%;
+  height: 75%;
+  animation: mwRipple 1.6s ease-out 0.35s infinite;
+}
+
+.mw-wave-tint.is-active .mw-ring--3 {
+  width: 95%;
+  height: 95%;
+  animation: mwRipple 1.6s ease-out 0.7s infinite;
+}
+
+@keyframes mwRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+    border-color: rgba(255, 220, 140, 0.75);
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+    border-color: rgba(234, 88, 12, 0.1);
+  }
+}
+
+/* Bowl — top-down view */
 .bowl-container {
-  width: 220px;
-  height: 220px;
+  width: 200px;
+  height: 200px;
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  transition: opacity 0.6s ease;
+  z-index: 20;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
 }
 
 .bowl-anim {
   width: 100%;
   height: 100%;
-  transition: transform 0.5s ease;
 }
 
-.bowl-anim.egg-shake {
-  animation: shakeEgg 0.12s infinite alternate;
+.bowl-anim__plate {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
 }
 
-@keyframes shakeEgg {
+.bowl-anim.bowl-stir {
+  animation: bowlNudge 0.55s ease-in-out infinite;
+}
+
+@keyframes bowlNudge {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.bowl-anim__plate.mw-spin {
+  animation: mwSpin 2.2s linear infinite;
+}
+
+.stage.is-microwaving .ttukbaegi {
+  animation: bowlRimHeat 0.9s ease-in-out infinite;
+}
+
+@keyframes bowlRimHeat {
+  0%,
+  100% {
+    border-color: #b87848;
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 200, 120, 0.1),
+      inset 0 0 28px rgba(0, 0, 0, 0.55),
+      0 0 12px rgba(249, 115, 22, 0.25);
+  }
+  50% {
+    border-color: #ffb366;
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 220, 150, 0.25),
+      inset 0 0 28px rgba(249, 115, 22, 0.2),
+      0 0 28px rgba(255, 160, 60, 0.55);
+  }
+}
+
+@keyframes mwSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.bowl-anim.mw-done {
+  animation: mwDonePop 0.9s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+@keyframes mwDonePop {
   0% {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.04);
+    transform: scale(1.06);
   }
-}
-
-.bowl-anim.mw-active {
-  animation: microwaveRotate 2.5s linear infinite;
-}
-
-@keyframes microwaveRotate {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
-.bowl-anim.mw-heat {
-  transform: scale(1.15);
 }
 
 .bowl-anim.eat-vanish {
-  transform: scale(0.05) rotate(180deg);
-  opacity: 0.05;
+  animation: bowlEat 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.glass-bowl {
+@keyframes bowlEat {
+  0% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* 뚝배기 — 위에서 내려다본 원형 입구 */
+.ttukbaegi {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background: #2d333b;
-  border: 10px solid #1c2128;
   position: relative;
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), var(--shadow-md);
-  overflow: hidden;
-}
-
-.egg-liquid {
-  width: 100%;
-  height: 100%;
-  background: #fde68a;
-  opacity: 0;
-  transition: opacity 0.5s, background 0.8s;
-  position: absolute;
   border-radius: 50%;
+  box-sizing: border-box;
+  /* 테두리 = 뚝배기 벽 두께 */
+  border: 16px solid #9a7149;
+  background: #3d2818;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.08),
+    inset 0 0 28px rgba(0, 0, 0, 0.55),
+    0 0 0 2px rgba(0, 0, 0, 0.3);
 }
 
-.mw-wave-tint.is-active {
+.ttukbaegi::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(160, 120, 80, 0.35);
+  pointer-events: none;
+}
+
+.ttukbaegi__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 42% 38%,
+    #5a3d28 0%,
+    #3d2818 45%,
+    #261a0e 100%
+  );
+}
+
+/* Egg liquid — 원형으로 퍼짐 */
+.egg-liquid {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 40%,
+    #fffef5 0%,
+    #fef08a 45%,
+    #fde047 85%
+  );
+  opacity: 0;
+  overflow: hidden;
+  transform: scale(0);
+  transform-origin: center center;
+}
+
+.egg-liquid.is-filled {
   opacity: 1;
-  animation: mwPulse 1.2s ease-in-out infinite;
+  transform: scale(1);
 }
 
-@keyframes mwPulse {
+.egg-liquid.is-poured {
+  animation: pourEggTop 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pourEggTop {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.egg-liquid.is-stirring .egg-surface {
+  animation: surfaceRipple 0.45s ease-in-out infinite;
+}
+
+@keyframes surfaceRipple {
   0%,
   100% {
-    opacity: 0.35;
+    transform: scale(1);
+    opacity: 0.85;
   }
   50% {
-    opacity: 0.75;
+    transform: scale(1.08);
+    opacity: 1;
   }
 }
 
+.egg-surface {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.12) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.egg-bubble {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  left: 30%;
+  bottom: 40%;
+  opacity: 0;
+}
+
+.egg-bubble--2 {
+  left: 55%;
+  bottom: 55%;
+  width: 6px;
+  height: 6px;
+}
+
+.egg-liquid.is-stirring .egg-bubble {
+  animation: bubblePop 1.2s ease-out infinite;
+}
+
+.egg-liquid.is-stirring .egg-bubble--2 {
+  animation-delay: 0.5s;
+}
+
+@keyframes bubblePop {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.egg-liquid.is-cooking {
+  animation: eggCookTop 8s ease-in-out forwards;
+}
+
+@keyframes eggCookTop {
+  0% {
+    background: radial-gradient(circle at 45% 40%, #fffef5, #fef08a, #fde047);
+    filter: brightness(1);
+  }
+  50% {
+    background: radial-gradient(circle at 48% 42%, #fef9c3, #fde047, #facc15);
+    filter: brightness(1.05);
+  }
+  100% {
+    background: radial-gradient(circle at 50% 45%, #fde68a, #fbbf24, #f59e0b);
+    filter: brightness(1.1);
+  }
+}
+
+.egg-liquid.is-set {
+  background: radial-gradient(circle at 50% 45%, #fde68a, #fbbf24, #f59e0b);
+  box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.25);
+}
+
+/* Garnish */
+.garnish-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.green-onion {
+  position: absolute;
+  width: 14px;
+  height: 6px;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 3px;
+  opacity: 0;
+  transform: translateY(-40px) scale(0.5);
+}
+
+.green-onion.g--1 {
+  left: 38%;
+  top: 42%;
+}
+
+.green-onion.g--2 {
+  left: 58%;
+  top: 52%;
+  transform: translateY(-40px) scale(0.5) rotate(25deg);
+}
+
+.sesame {
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  background: #d97706;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+.sesame.s--1 {
+  left: 45%;
+  top: 38%;
+}
+
+.sesame.s--2 {
+  left: 52%;
+  top: 48%;
+}
+
+.sesame.s--3 {
+  left: 62%;
+  top: 40%;
+}
+
+.garnish-layer.is-dropping .green-onion.g--1 {
+  animation: garnishDrop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) 0.1s forwards;
+}
+
+.garnish-layer.is-dropping .green-onion.g--2 {
+  animation: garnishDrop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s forwards;
+}
+
+.garnish-layer.is-dropping .sesame.s--1 {
+  animation: sesameFall 0.45s ease-out 0.5s forwards;
+}
+
+.garnish-layer.is-dropping .sesame.s--2 {
+  animation: sesameFall 0.45s ease-out 0.65s forwards;
+}
+
+.garnish-layer.is-dropping .sesame.s--3 {
+  animation: sesameFall 0.45s ease-out 0.8s forwards;
+}
+
+@keyframes garnishDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.5);
+  }
+  70% {
+    transform: translateY(4px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sesameFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(15deg);
+  }
+}
+
+/* Wrap — 위에서 덮는 원형 랩 */
+.wrap-film {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(220, 235, 255, 0.28) 100%
+  );
+  opacity: 0;
+  transform: scale(1.35);
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(1px);
+}
+
+.wrap-film.is-sealing {
+  animation: wrapSealTop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wrap-film.is-peeling {
+  animation: wrapPeelOff 1.35s cubic-bezier(0.4, 0, 0.15, 1) forwards;
+  z-index: 16;
+}
+
+@keyframes wrapPeelOff {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+  20% {
+    transform: scale(1.06) rotate(-14deg);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translate(28%, -18%) scale(0.92) rotate(28deg);
+    filter: blur(0.5px);
+  }
+  70% {
+    opacity: 0.5;
+    transform: translate(55%, -38%) scale(0.7) rotate(48deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(95%, -65%) scale(0.35) rotate(72deg);
+    visibility: hidden;
+    filter: blur(2px);
+  }
+}
+
+@keyframes wrapSealTop {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wrap-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(158, 197, 255, 0.9);
+  letter-spacing: 0.05em;
+}
+
+.wrap-hole {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(13, 17, 23, 0.5);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transform: scale(0);
+}
+
+.wrap-hole.hole--1 {
+  left: 32%;
+  top: 38%;
+}
+
+.wrap-hole.hole--2 {
+  left: 58%;
+  top: 28%;
+}
+
+.wrap-hole.hole--3 {
+  left: 48%;
+  top: 62%;
+}
+
+.wrap-hole.is-poked {
+  animation: holePoke 0.35s cubic-bezier(0.34, 1.5, 0.64, 1) forwards;
+}
+
+@keyframes holePoke {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.wrap-hole.hidden {
+  visibility: hidden;
+}
+
+/* Steam */
 .steam-container {
   position: absolute;
   width: 120px;
   height: 100px;
-  bottom: 45%;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -75%);
   pointer-events: none;
   z-index: 25;
   display: none;
@@ -432,131 +1326,152 @@ h2 {
   display: block;
 }
 
+.steam-container.is-burst .steam-particle {
+  animation-duration: 1.6s;
+}
+
 .steam-particle {
   position: absolute;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.5);
   border-radius: 50%;
-  filter: blur(6px);
-  animation: riseSteam 2s infinite ease-out;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 70%);
+  filter: blur(5px);
   opacity: 0;
 }
 
-@keyframes riseSteam {
+.steam-particle.sp--1 {
+  left: 15%;
+  width: 28px;
+  height: 28px;
+  animation: steamRise 2.2s ease-out infinite;
+}
+
+.steam-particle.sp--2 {
+  left: 38%;
+  width: 36px;
+  height: 36px;
+  animation: steamRise 2.5s ease-out 0.3s infinite;
+}
+
+.steam-particle.sp--3 {
+  left: 55%;
+  width: 24px;
+  height: 24px;
+  animation: steamRise 2s ease-out 0.6s infinite;
+}
+
+.steam-particle.sp--4 {
+  left: 25%;
+  width: 20px;
+  height: 20px;
+  animation: steamRise 2.8s ease-out 0.9s infinite;
+}
+
+.steam-particle.sp--5 {
+  left: 48%;
+  width: 32px;
+  height: 32px;
+  animation: steamRise 2.3s ease-out 1.2s infinite;
+}
+
+@keyframes steamRise {
   0% {
-    transform: translateY(0) scale(0.5);
+    transform: translate(0, 0) scale(0.4);
     opacity: 0;
   }
-  20% {
-    opacity: 0.5;
+  15% {
+    opacity: 0.65;
   }
   50% {
-    transform: translateY(-50px) scale(1.5) translateX(10px);
-    opacity: 0.25;
+    transform: translate(8px, -55px) scale(1.2);
+    opacity: 0.35;
   }
   100% {
-    transform: translateY(-100px) scale(2.2) translateX(-10px);
+    transform: translate(-6px, -110px) scale(1.8);
     opacity: 0;
   }
 }
 
-.spoon-tool {
-  width: 130px;
-  height: 14px;
-  background: linear-gradient(90deg, #8b949e, #e2e8f0);
-  border-radius: 4px;
+/* Spoons — 위에서 본 숟가락 (원 궤도로 젓기) */
+.spoon-tool,
+.scoop-spoon {
   position: absolute;
-  right: -120px;
-  top: 140px;
-  transform-origin: 12px 8px;
+  left: 50%;
+  top: 50%;
   z-index: 30;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s, right 0.4s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transform-origin: center center;
+}
+
+.spoon-tool .spoon-head,
+.scoop-spoon .spoon-head {
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1f5f9, #94a3b8);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.spoon-tool {
+  width: 72px;
+  height: 14px;
+  margin-left: -36px;
+  margin-top: -7px;
+  background: linear-gradient(90deg, #cbd5e1, #f1f5f9);
+  border-radius: 4px;
 }
 
 .spoon-tool.stir-active {
   opacity: 1;
   visibility: visible;
-  animation: fastStir 0.35s ease-in-out infinite;
-  right: 72px;
-  top: 130px;
+  animation: stirOrbit 0.85s linear infinite;
 }
 
-@keyframes fastStir {
+@keyframes stirOrbit {
   0% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(-40px, -20px) rotate(45deg);
+    transform: rotate(0deg) translateX(52px) rotate(22deg);
   }
   100% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: rotate(360deg) translateX(52px) rotate(22deg);
   }
 }
 
-.garnish-layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.4s;
+.scoop-spoon {
+  width: 64px;
+  height: 14px;
+  margin-left: -32px;
+  margin-top: -7px;
+  background: linear-gradient(90deg, #94a3b8, #e2e8f0);
+  border-radius: 4px;
+  transform: rotate(25deg);
 }
 
-.green-onion {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #3ecf8e;
-  border-radius: 3px;
+.scoop-spoon.is-scooping {
+  opacity: 1;
+  visibility: visible;
+  animation: scoopTop 2s ease-in-out forwards;
 }
 
-.sesame {
-  position: absolute;
-  width: 4px;
-  height: 7px;
-  background: #d4a574;
-  border-radius: 50%;
+@keyframes scoopTop {
+  0% {
+    transform: rotate(25deg) translateX(0);
+    opacity: 1;
+  }
+  40% {
+    transform: rotate(8deg) translateX(14px) translateY(10px);
+  }
+  100% {
+    transform: rotate(-12deg) translateX(-22px) translateY(22px);
+    opacity: 0;
+  }
 }
 
-.wrap-film {
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px dashed rgba(49, 130, 246, 0.5);
-  opacity: 0;
-  transition: opacity 0.5s;
-  z-index: 15;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #9ec5ff;
-}
-
-.wrap-hole {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.wrap-hole.hidden {
+.scoop-spoon.hidden {
   display: none;
-}
-
-.mw-wave-tint {
-  position: absolute;
-  inset: 0;
-  background: rgba(49, 130, 246, 0.12);
-  opacity: 0;
-  transition: opacity 0.5s;
-  pointer-events: none;
-  z-index: 18;
 }
 
 /* Timer */

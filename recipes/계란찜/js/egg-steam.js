@@ -43,6 +43,7 @@
     cleanPenaltyTick: 8,
     penaltyLevel: 0,
     cleanInterval: null,
+    successPhase: false,
   };
 
   var dom = {};
@@ -72,11 +73,16 @@
     dom.npcFace = $("npc-face");
     dom.bShaker = $("bowl-shaker");
     dom.bAnim = $("bowl-anim");
+    dom.bPlate = $("bowl-plate");
     dom.eLiquid = $("egg-liquid");
     dom.sTool = $("spoon-tool");
+    dom.scoopSpoon = $("scoop-spoon");
     dom.gLayer = $("garnish-layer");
     dom.wFilm = $("wrap-film");
     dom.mwTint = $("mw-tint");
+    dom.mwGlow = $("mw-glow");
+    dom.mwAmbient = $("mw-ambient");
+    dom.celebrationSide = $("celebration-side");
     dom.sEngine = $("steam-engine");
     dom.toast = $("quest-toast");
     dom.toastMsg = $("toast-message");
@@ -87,6 +93,17 @@
     if (!dom.cLog) return;
     dom.cLog.textContent = msg;
     dom.cLog.classList.toggle("is-warn", !!isWarn);
+  }
+
+  function forceReflow(el) {
+    if (el) void el.offsetWidth;
+  }
+
+  function replayClass(el, className) {
+    if (!el) return;
+    el.classList.remove(className);
+    forceReflow(el);
+    el.classList.add(className);
   }
 
   function setNpc(face, text, nameColor) {
@@ -143,58 +160,139 @@
     }
   }
 
-  function resetAnimLayer() {
-    if (!dom.bAnim) return;
-    dom.bAnim.className = "bowl-anim";
-    dom.sTool.className = "spoon-tool";
+  function resetCookingVisuals() {
+    if (dom.bAnim) {
+      dom.bAnim.className = "bowl-anim";
+    }
+    if (dom.bPlate) {
+      dom.bPlate.className = "bowl-anim__plate";
+    }
+    if (dom.sTool) {
+      dom.sTool.className = "spoon-tool";
+    }
+    if (dom.eLiquid) {
+      dom.eLiquid.className = "egg-liquid";
+      dom.eLiquid.style.height = "";
+    }
+    if (dom.gLayer) {
+      dom.gLayer.className = "garnish-layer";
+    }
+    if (dom.wFilm) {
+      dom.wFilm.className = "wrap-film";
+      dom.wFilm.style.opacity = "";
+      dom.wFilm.style.transform = "";
+      dom.wFilm.style.visibility = "";
+    }
+    if (dom.wFilm) {
+      dom.wFilm.querySelectorAll(".wrap-hole").forEach(function (h) {
+        h.classList.add("hidden");
+        h.classList.remove("is-poked");
+      });
+    }
+    if (dom.mwTint) {
+      dom.mwTint.classList.remove("is-active");
+      dom.mwTint.style.opacity = "";
+      forceReflow(dom.mwTint);
+    }
+    if (dom.mwGlow) {
+      dom.mwGlow.classList.remove("is-active");
+    }
+    if (dom.mwAmbient) {
+      dom.mwAmbient.classList.remove("is-active");
+    }
+    if (dom.stZone) {
+      dom.stZone.classList.remove("is-microwaving");
+    }
+    if (dom.sEngine) {
+      dom.sEngine.classList.remove("is-active", "is-burst");
+    }
+    if (dom.scoopSpoon) {
+      dom.scoopSpoon.classList.add("hidden");
+      dom.scoopSpoon.classList.remove("is-scooping");
+    }
+    if (dom.celebrationSide) {
+      dom.celebrationSide.classList.add("hidden");
+      dom.celebrationSide.classList.remove("is-active");
+      dom.celebrationSide.setAttribute("aria-hidden", "true");
+    }
+    state.successPhase = false;
+  }
+
+  function peelWrapFilm() {
+    if (!dom.wFilm) return;
+    dom.wFilm.classList.remove("is-sealing");
+    replayClass(dom.wFilm, "is-peeling");
+  }
+
+  function showCelebration() {
+    if (!dom.celebrationSide) return;
+    dom.celebrationSide.classList.remove("hidden");
+    dom.celebrationSide.classList.add("is-active");
+    dom.celebrationSide.setAttribute("aria-hidden", "false");
+  }
+
+  function pokeWrapHoles() {
+    var holes = dom.wFilm.querySelectorAll(".wrap-hole");
+    holes.forEach(function (h, i) {
+      setTimeout(function () {
+        h.classList.remove("hidden");
+        h.classList.add("is-poked");
+      }, i * 180);
+    });
   }
 
   function triggerVisualReactor(act) {
     if (act === "egg-mix") {
-      resetAnimLayer();
-      dom.eLiquid.style.opacity = "1";
-      dom.eLiquid.style.background = "#fde68a";
-      dom.gLayer.style.opacity = "0";
-      dom.wFilm.style.opacity = "0";
-      dom.wFilm.querySelectorAll(".wrap-hole").forEach(function (h) {
-        h.classList.add("hidden");
+      resetCookingVisuals();
+      setLog("계란을 그릇에 투하합니다…");
+
+      requestAnimationFrame(function () {
+        replayClass(dom.eLiquid, "is-poured");
       });
-      dom.mwTint.classList.remove("is-active");
-      dom.mwTint.style.opacity = "0";
 
       setTimeout(function () {
-        dom.sTool.classList.add("stir-active");
-        dom.bAnim.classList.add("egg-shake");
-        setLog("계란물을 저어 주세요…");
-      }, 600);
+        dom.eLiquid.classList.add("is-filled");
+        setLog("알을 풀며 저어 주세요…");
+        replayClass(dom.sTool, "stir-active");
+        replayClass(dom.bAnim, "bowl-stir");
+        dom.eLiquid.classList.add("is-stirring");
+      }, 1200);
       return;
     }
 
     if (act === "wrap-seal") {
       dom.sTool.classList.remove("stir-active");
-      dom.bAnim.classList.remove("egg-shake");
+      dom.bAnim.classList.remove("bowl-stir");
+      dom.eLiquid.classList.remove("is-stirring");
+      dom.eLiquid.classList.add("is-filled", "is-set");
 
       setTimeout(function () {
-        dom.gLayer.style.opacity = "1";
-        setLog("대파·참깨 고명 올리는 중…");
-      }, 800);
+        setLog("대파·참깨 고명을 올립니다…");
+        replayClass(dom.gLayer, "is-dropping");
+      }, 400);
+
       setTimeout(function () {
-        dom.wFilm.style.opacity = "1";
-        setLog("크린랩으로 밀봉 중…");
-      }, 2000);
+        setLog("크린랩으로 밀봉합니다…");
+        replayClass(dom.wFilm, "is-sealing");
+      }, 1800);
       return;
     }
 
     if (act === "microwave-run") {
-      dom.mwTint.style.opacity = "1";
+      dom.stZone.classList.add("is-microwaving");
+      if (dom.mwAmbient) {
+        dom.mwAmbient.classList.add("is-active");
+      }
       dom.mwTint.classList.add("is-active");
-      dom.bAnim.classList.add("mw-active");
-      setLog("전자레인지 가열 중…");
-
-      setTimeout(function () {
-        dom.bAnim.classList.add("mw-heat");
-        dom.eLiquid.style.background = "#facc15";
-      }, 2500);
+      forceReflow(dom.mwTint);
+      dom.mwGlow.classList.add("is-active");
+      if (dom.bPlate) {
+        replayClass(dom.bPlate, "mw-spin");
+      }
+      dom.eLiquid.classList.remove("is-set");
+      dom.eLiquid.classList.add("is-filled", "is-cooking");
+      setLog("전자레인지 700W 가열 중…");
+      return;
     }
   }
 
@@ -235,14 +333,16 @@
       dom.tBar.style.width = (state.timeTick / frame.time) * 100 + "%";
 
       if (frame.act === "wrap-seal" && state.timeTick === 2) {
-        dom.wFilm.querySelectorAll(".wrap-hole").forEach(function (h) {
-          h.classList.remove("hidden");
-        });
-        setLog("랩에 숨구멍 3개 완료!");
+        pokeWrapHoles();
+        setLog("숟가락으로 숨구멍 3개!");
       }
 
       if (state.timeTick <= 0) {
         clearInterval(state.loopInterval);
+        if (frame.act === "microwave-run") {
+          triggerEatingPhase();
+          return;
+        }
         dom.btnNext.disabled = false;
         dom.btnNext.style.opacity = "1";
         dom.btnNext.textContent = "다음 단계";
@@ -252,26 +352,54 @@
   }
 
   function triggerEatingPhase() {
+    if (state.successPhase) return;
+    state.successPhase = true;
+
     dom.cTitle.textContent = "조리 성공!";
-    dom.cDesc.textContent = "김이 나는 계란찜을 맛보세요.";
+    dom.cDesc.textContent = "폭신한 계란찜이 완성됐어요. 랩을 벗기고 식사해 보세요!";
     dom.btnNext.classList.add("hidden");
+    dom.btnNext.disabled = true;
     dom.btnEat.classList.remove("hidden");
+    dom.btnEat.disabled = false;
+    dom.btnEat.textContent = "🍽️ 식사하기";
+
+    dom.timerUi.classList.add("hidden");
+    dom.tText.classList.add("hidden");
+
+    dom.stZone.classList.remove("is-microwaving");
+    if (dom.mwAmbient) {
+      dom.mwAmbient.classList.remove("is-active");
+    }
     dom.mwTint.classList.remove("is-active");
-    dom.mwTint.style.opacity = "0";
-    dom.bAnim.classList.remove("mw-active", "mw-heat");
-    dom.bAnim.classList.add("mw-heat");
-    dom.sEngine.classList.add("is-active");
-    setLog("완성! 김이 올라오고 있어요.");
-    setNpc("😋", "뜨거우니 화상 조심하고 드세요!");
+    dom.mwGlow.classList.remove("is-active");
+    if (dom.bPlate) {
+      dom.bPlate.classList.remove("mw-spin");
+    }
+    dom.bAnim.classList.remove("bowl-stir");
+    replayClass(dom.bAnim, "mw-done");
+    dom.eLiquid.classList.remove("is-cooking");
+    dom.eLiquid.classList.add("is-filled", "is-set");
+
+    peelWrapFilm();
+    showCelebration();
+
+    dom.sEngine.classList.add("is-active", "is-burst");
+    setLog("🎉 완성! 랩을 벗기고 김이 올라옵니다.");
+    setNpc("🥳", "축하해요! 이제 식사하기를 눌러 드세요!");
   }
 
   function triggerEatingAnimation() {
     dom.btnEat.disabled = true;
-    dom.btnEat.textContent = "맛있게 먹는 중…";
+    dom.btnEat.textContent = "한 숟가락 떠먹는 중…";
 
-    dom.bAnim.classList.remove("mw-active", "mw-heat");
-    dom.bAnim.classList.add("eat-vanish");
-    dom.sEngine.classList.remove("is-active");
+    dom.sEngine.classList.remove("is-active", "is-burst");
+    dom.scoopSpoon.classList.remove("hidden");
+    dom.scoopSpoon.classList.add("is-scooping");
+
+    setTimeout(function () {
+      dom.bAnim.classList.remove("mw-done");
+      dom.bAnim.classList.add("eat-vanish");
+    }, 900);
 
     setTimeout(function () {
       showToast(
@@ -371,6 +499,7 @@
     });
 
     dom.btnNext.addEventListener("click", function () {
+      if (state.successPhase) return;
       clearInterval(state.loopInterval);
       state.pointer++;
       if (state.pointer < PIPELINE.length) {
@@ -410,7 +539,7 @@
 
   function init() {
     cacheDom();
-    if (!dom.btnStart || !dom.bAnim) {
+    if (!dom.btnStart || !dom.bAnim || !dom.bPlate) {
       console.error("[egg-steam] 필수 DOM을 찾을 수 없습니다. js/html 경로를 확인하세요.");
       return;
     }

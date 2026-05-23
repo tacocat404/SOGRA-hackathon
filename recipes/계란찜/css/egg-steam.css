@@ -1569,11 +1569,171 @@ h2 {
   border: 1px solid rgba(62, 207, 142, 0.3);
 }
 
+/* XP guide (intro) */
+.xp-guide {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-md) 0;
+  text-align: left;
+}
+
+.xp-guide h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.xp-guide__max {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.xp-guide__max strong {
+  color: var(--accent-text);
+  font-size: 1.15rem;
+}
+
+.xp-guide__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-guide__list li {
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--line);
+}
+
+.xp-guide__list li:last-child {
+  border-bottom: none;
+}
+
+/* In-quest XP HUD */
+.quest-xp-hud {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 14px;
+  margin-bottom: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.quest-xp-hud__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.quest-xp-hud__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.quest-xp-hud__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.quest-xp-hud__value strong {
+  color: var(--accent-text);
+  font-size: 1.1rem;
+}
+
+.quest-xp-hud__bar {
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.quest-xp-hud__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  transition: width 0.45s ease-out;
+}
+
+.cook-step-meta {
+  margin: -4px 0 var(--space-md);
+  font-size: 13px;
+  font-weight: 700;
+  color: #9ec5ff;
+}
+
 .xp-card {
   width: 100%;
   max-width: 400px;
   padding: var(--space-lg);
   margin-top: var(--space-md);
+  text-align: left;
+}
+
+.xp-card__title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.xp-card__total {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.xp-breakdown {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--line);
+}
+
+.xp-breakdown li strong {
+  color: var(--accent-text);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.xp-breakdown__sum {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: none;
+  font-size: 14px;
+}
+
+.xp-breakdown__sum span {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.xp-breakdown__empty {
+  justify-content: center;
+  color: var(--text-tertiary);
 }
 
 .xp-track {
@@ -1597,6 +1757,12 @@ h2 {
   font-size: 13px;
   font-weight: 700;
   color: var(--text-secondary);
+  text-align: center;
+}
+
+.xp-track,
+.lvl-badge {
+  text-align: center;
 }
 
 .lvl-badge {
@@ -1666,4 +1832,58 @@ h2 {
 .text-accent {
   color: var(--accent-text);
   font-weight: 700;
+}
+
+/* Result — next recipe recommendation */
+.next-recipe-panel {
+  margin-bottom: var(--space-md);
+}
+
+.next-recipe__title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.next-recipe__card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid rgba(49, 130, 246, 0.35);
+  margin-bottom: 10px;
+}
+
+.next-recipe__emoji {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.next-recipe__msg {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+.next-recipe__tier {
+  font-size: 12px;
+  margin: 0;
+}
+
+.next-recipe__bonus {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin: 0 0 10px;
+}
+
+.next-recipe__link {
+  margin-top: 4px;
+  text-align: center;
+  text-decoration: none;
 }

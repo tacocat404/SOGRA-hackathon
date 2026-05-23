@@ -1,0 +1,296 @@
+/**
+ * CookQuest 정적 데이터 · storage 키 (단일 출처)
+ * 로드 순서: HTML에서 security.js보다 먼저
+ */
+(function (global) {
+  "use strict";
+
+  var STORAGE_KEYS = {
+    session: "cookquest_session",
+    loginAttempts: "cookquest_login_attempts",
+    legacyLoggedIn: "cookquest_logged_in",
+    legacyUser: "cookquest_user",
+    xp: function (userId) {
+      return "cookquest_xp_" + userId;
+    },
+    inventory: function (userId) {
+      return "cookquest_inventory_" + userId;
+    },
+    todo: function (userId) {
+      return "cookquest_todo_" + userId;
+    },
+  };
+
+  var RECIPE_PAGE_PATHS = {
+    계란찜: "../recipes/계란찜/계란찜.html",
+    파스타: "../recipes/토마토 파스타/토마토 파스타.html",
+  };
+
+  var ROUTES = {
+    main: {
+      main: "mainpage.html",
+      login: "../login/login.html",
+      profile: "../profile/profile.html",
+    },
+    login: {
+      main: "../mainpage/mainpage.html",
+      login: "login.html",
+      profile: "../profile/profile.html",
+    },
+    profile: {
+      main: "../mainpage/mainpage.html",
+      login: "../login/login.html",
+      profile: "profile.html",
+    },
+  };
+
+  var COOKING_RANKS = [
+    { minXp: 0, title: "돌멩이", icon: "🪨", tier: 1, tierClass: "stone" },
+    { minXp: 300, title: "브론즈", icon: "🥉", tier: 2, tierClass: "bronze" },
+    { minXp: 600, title: "실버", icon: "🥈", tier: 3, tierClass: "silver" },
+    { minXp: 1000, title: "골드", icon: "🥇", tier: 4, tierClass: "gold" },
+    { minXp: 1400, title: "플레티넘", icon: "💠", tier: 5, tierClass: "platinum" },
+    { minXp: 1900, title: "다이야", icon: "💎", tier: 6, tierClass: "diamond" },
+    { minXp: 2600, title: "루비", icon: "♦️", tier: 7, tierClass: "ruby" },
+    { minXp: 3500, title: "마스터", icon: "👑", tier: 8, tierClass: "master" },
+  ];
+
+  var USER_PROFILES = {
+    spacecat: {
+      displayName: "spacecat",
+      xp: 1280,
+      ingredients: [
+        { name: "양파", icon: "🧅" },
+        { name: "계란", icon: "🥚" },
+        { name: "대파", icon: "🌿" },
+        { name: "간장", icon: "🫙" },
+        { name: "파스타면", icon: "🍝" },
+        { name: "토마토소스", icon: "🍅" },
+        { name: "된장", icon: "🫘" },
+        { name: "밥", icon: "🍚" },
+        { name: "물", icon: "💧" },
+        { name: "소금", icon: "🧂" },
+        { name: "올리브오일", icon: "🫒" },
+        { name: "치즈", icon: "🧀" },
+        { name: "후추", icon: "🌶️" },
+        { name: "참기름", icon: "✨" },
+        { name: "참깨", icon: "🌾" },
+      ],
+      tools: [
+        { name: "프라이팬", icon: "🍳" },
+        { name: "냄비", icon: "🫕" },
+        { name: "전자레인지", icon: "📻" },
+        { name: "도마", icon: "🔪" },
+        { name: "계량컵", icon: "🥛" },
+        { name: "젓가락", icon: "🥢" },
+        { name: "숟가락", icon: "🥄" },
+        { name: "그릇", icon: "🥣" },
+        { name: "랩", icon: "📦" },
+      ],
+    },
+  };
+
+  var RECIPE_CATALOG = [
+    {
+      name: "계란후라이",
+      emoji: "🍳",
+      tierClass: "stone",
+      desc: "기름 온도 / 뒤집기 타이밍",
+      ingredients: ["계란", "식용유"],
+    },
+    {
+      name: "파스타",
+      emoji: "🍝",
+      tierClass: "bronze",
+      desc: "면 삶기 / 소스 졸이기",
+      ingredients: [
+        "파스타면",
+        "토마토소스",
+        "물",
+        "소금",
+        "올리브오일",
+        "치즈",
+        "후추",
+      ],
+      tools: ["프라이팬", "젓가락", "그릇"],
+    },
+    {
+      name: "계란찜",
+      emoji: "🥚",
+      tierClass: "silver",
+      desc: "계량 / 섞기 / 전자레인지 타이머",
+      ingredients: ["계란", "물", "소금", "참기름", "대파", "참깨"],
+      tools: ["그릇", "숟가락", "전자레인지", "랩"],
+    },
+    {
+      name: "간장 계란볶음밥",
+      emoji: "🍚",
+      tierClass: "gold",
+      desc: "재료 손질 / 볶기 타이밍",
+      ingredients: ["밥", "계란", "간장", "대파"],
+    },
+    {
+      name: "된장찌개",
+      emoji: "🍲",
+      tierClass: "platinum",
+      desc: "끓이기 / 불 조절",
+      ingredients: ["된장", "양파", "대파", "물"],
+    },
+    {
+      name: "김치볶음밥",
+      emoji: "🍛",
+      tierClass: "diamond",
+      desc: "볶기 / 간 맞추기",
+      ingredients: ["밥", "김치", "계란", "참기름"],
+    },
+    {
+      name: "스테이크",
+      emoji: "🥩",
+      tierClass: "ruby",
+      desc: "굽기 단계 / 휴지",
+      ingredients: ["소고기", "버터", "후추", "마늘"],
+    },
+    {
+      name: "트러플 리조또",
+      emoji: "✨",
+      tierClass: "master",
+      desc: "최종 미션 — 농도·타이밍",
+      ingredients: ["밥", "버터", "치즈", "양파"],
+    },
+  ];
+
+  var INGREDIENT_CATALOG = [
+    { name: "양파", icon: "🧅" },
+    { name: "계란", icon: "🥚" },
+    { name: "대파", icon: "🌿" },
+    { name: "간장", icon: "🫙" },
+    { name: "파스타면", icon: "🍝" },
+    { name: "된장", icon: "🫘" },
+    { name: "밥", icon: "🍚" },
+    { name: "물", icon: "💧" },
+    { name: "마늘", icon: "🧄" },
+    { name: "감자", icon: "🥔" },
+    { name: "당근", icon: "🥕" },
+    { name: "김치", icon: "🥬" },
+    { name: "두부", icon: "🧈" },
+    { name: "돼지고기", icon: "🥩" },
+    { name: "닭고기", icon: "🍗" },
+    { name: "소고기", icon: "🥩" },
+    { name: "우유", icon: "🥛" },
+    { name: "버터", icon: "🧈" },
+    { name: "식용유", icon: "🫗" },
+    { name: "소금", icon: "🧂" },
+    { name: "설탕", icon: "🍬" },
+    { name: "후추", icon: "🌶️" },
+    { name: "고춧가루", icon: "🌶️" },
+    { name: "참기름", icon: "✨" },
+    { name: "참깨", icon: "🌾" },
+    { name: "식초", icon: "🍶" },
+    { name: "라면", icon: "🍜" },
+    { name: "김", icon: "🍙" },
+    { name: "콩나물", icon: "🌱" },
+    { name: "버섯", icon: "🍄" },
+    { name: "토마토소스", icon: "🍅" },
+    { name: "치즈", icon: "🧀" },
+    { name: "베이컨", icon: "🥓" },
+    { name: "새우", icon: "🦐" },
+    { name: "참치캔", icon: "🐟" },
+    { name: "청양고추", icon: "🌶️" },
+    { name: "피망", icon: "🫑" },
+    { name: "브로콜리", icon: "🥦" },
+    { name: "애호박", icon: "🥒" },
+    { name: "다시마", icon: "🌿" },
+    { name: "멸치", icon: "🐟" },
+    { name: "굴소스", icon: "🦪" },
+    { name: "올리브오일", icon: "🫒" },
+    { name: "빵", icon: "🍞" },
+    { name: "떡", icon: "🍡" },
+    { name: "순두부", icon: "🧈" },
+    { name: "미역", icon: "🌊" },
+    { name: "깻잎", icon: "🌿" },
+    { name: "상추", icon: "🥬" },
+    { name: "양배추", icon: "🥬" },
+    { name: "시래기", icon: "🌿" },
+    { name: "냉동만두", icon: "🥟" },
+    { name: "스팸", icon: "🥫" },
+    { name: "옥수수콘", icon: "🌽" },
+    { name: "파프리카", icon: "🫑" },
+  ];
+
+  var TOOL_CATALOG = [
+    { name: "그릇", icon: "🥣" },
+    { name: "프라이팬", icon: "🍳" },
+    { name: "냄비", icon: "🫕" },
+    { name: "전자레인지", icon: "📻" },
+    { name: "도마", icon: "🔪" },
+    { name: "계량컵", icon: "🥛" },
+    { name: "젓가락", icon: "🥢" },
+    { name: "숟가락", icon: "🥄" },
+    { name: "칼", icon: "🔪" },
+    { name: "가위", icon: "✂️" },
+    { name: "뒤집개", icon: "🥄" },
+    { name: "국자", icon: "🥄" },
+    { name: "휘핑기", icon: "🥄" },
+    { name: "믹싱볼", icon: "🥣" },
+    { name: "찜기", icon: "🫕" },
+    { name: "에어프라이어", icon: "🍟" },
+    { name: "밥솥", icon: "🍚" },
+    { name: "토스터", icon: "🍞" },
+    { name: "오븐", icon: "🔥" },
+    { name: "전기포트", icon: "☕" },
+    { name: "채칼", icon: "🔪" },
+    { name: "강판", icon: "🧀" },
+    { name: "계량스푼", icon: "🥄" },
+    { name: "키친타월", icon: "🧻" },
+    { name: "랩", icon: "📦" },
+    { name: "지퍼백", icon: "🛍️" },
+    { name: "압력솥", icon: "🫕" },
+    { name: "블렌더", icon: "🥤" },
+    { name: "핸드믹서", icon: "🌀" },
+    { name: "냄비받침", icon: "⭕" },
+    { name: "집게", icon: "🥢" },
+    { name: "거품기", icon: "🥄" },
+    { name: "스텐볼", icon: "🥣" },
+  ];
+
+  var DISH_STREAK_DEMO = {
+    "2026-05-01": true,
+    "2026-05-02": true,
+    "2026-05-03": false,
+    "2026-05-04": true,
+    "2026-05-05": true,
+    "2026-05-06": false,
+    "2026-05-07": true,
+    "2026-05-08": true,
+    "2026-05-09": true,
+    "2026-05-10": false,
+    "2026-05-11": true,
+    "2026-05-12": true,
+    "2026-05-13": true,
+    "2026-05-14": false,
+    "2026-05-15": true,
+    "2026-05-16": true,
+    "2026-05-17": true,
+    "2026-05-18": false,
+    "2026-05-19": true,
+    "2026-05-20": true,
+    "2026-05-21": true,
+    "2026-05-22": false,
+    "2026-05-23": true,
+    "2026-05-24": true,
+  };
+
+  global.CookQuestData = {
+    STORAGE_KEYS: STORAGE_KEYS,
+    RECIPE_PAGE_PATHS: RECIPE_PAGE_PATHS,
+    ROUTES: ROUTES,
+    COOKING_RANKS: COOKING_RANKS,
+    USER_PROFILES: USER_PROFILES,
+    RECIPE_CATALOG: RECIPE_CATALOG,
+    INGREDIENT_CATALOG: INGREDIENT_CATALOG,
+    TOOL_CATALOG: TOOL_CATALOG,
+    DISH_STREAK_DEMO: DISH_STREAK_DEMO,
+    TODO_BONUS_XP: 50,
+    DEMO_USER_ID: "spacecat",
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,473 @@
+/**
+ * CookQuest — morph-style motion (부드러운 변형·등장·호버)
+ * prefers-reduced-motion 존중
+ */
+
+:root {
+  --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-morph-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-morph-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-morph: 0.55s;
+  --duration-morph-fast: 0.35s;
+}
+
+/* 배경 그라데이션 모핑 */
+@keyframes morph-gradient-drift {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06) translate(2%, -1%);
+  }
+}
+
+@keyframes morph-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes morph-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes morph-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes morph-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 14px rgba(49, 130, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(49, 130, 246, 0.5);
+  }
+}
+
+@keyframes morph-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes morph-check-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes morph-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes morph-modal-backdrop {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+body::before {
+  animation: morph-gradient-drift 18s ease-in-out infinite;
+}
+
+/* 페이지 등장 — 스태거 */
+body.is-motion-ready .nav {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) both;
+}
+
+body.is-motion-ready .hero {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.06s both;
+}
+
+body.is-motion-ready .grid-3 .card {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) both;
+}
+
+body.is-motion-ready .grid-3 .card:nth-child(1) {
+  animation-delay: 0.12s;
+}
+body.is-motion-ready .grid-3 .card:nth-child(2) {
+  animation-delay: 0.18s;
+}
+body.is-motion-ready .grid-3 .card:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+body.is-motion-ready .grid-2 .card {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.2s both;
+}
+
+body.is-motion-ready .section-gap {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.28s both;
+}
+
+body.is-motion-ready .footer-cta {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.34s both;
+}
+
+body.is-motion-ready .side-ad {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.15s both;
+}
+
+body.is-motion-ready .chips .chip {
+  animation: morph-scale-in var(--duration-morph-fast) var(--ease-morph-spring) both;
+}
+
+body.is-motion-ready .chips .chip:nth-child(1) {
+  animation-delay: 0.2s;
+}
+body.is-motion-ready .chips .chip:nth-child(2) {
+  animation-delay: 0.26s;
+}
+body.is-motion-ready .chips .chip:nth-child(3) {
+  animation-delay: 0.32s;
+}
+body.is-motion-ready .chips .chip:nth-child(4) {
+  animation-delay: 0.38s;
+}
+
+/* 스크롤 모핑 */
+.morph-on-scroll {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  filter: blur(4px);
+  transition:
+    opacity var(--duration-morph) var(--ease-morph),
+    transform var(--duration-morph) var(--ease-morph),
+    filter var(--duration-morph) var(--ease-morph);
+}
+
+.morph-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* 패널·카드 모핑 호버 */
+.panel,
+.card,
+.streak-card,
+.recipe,
+.recipe-pick,
+.inventory-pick,
+.ability,
+.quest-todo__item,
+.login-panel {
+  transition:
+    transform var(--duration-morph-fast) var(--ease-morph),
+    border-color var(--transition),
+    box-shadow var(--duration-morph-fast) var(--ease-morph),
+    border-radius var(--duration-morph-fast) var(--ease-morph),
+    background var(--transition);
+}
+
+.panel:hover,
+.card:hover,
+.recipe:hover,
+.recipe-pick:hover,
+.inventory-pick:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+.ability:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.logo-badge,
+.quest-logo-badge {
+  animation: morph-float 4s ease-in-out infinite;
+}
+
+.hero-cta .btn-main,
+.footer-cta .btn-main,
+.quest-todo__go {
+  animation: morph-glow-pulse 3s ease-in-out infinite;
+}
+
+.btn {
+  transition:
+    transform var(--duration-morph-fast) var(--ease-morph-spring),
+    background var(--transition),
+    box-shadow var(--duration-morph-fast) var(--ease-morph),
+    border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn:active {
+  transform: scale(0.96) !important;
+  transition-duration: 0.1s;
+}
+
+.chip:hover {
+  transform: scale(1.05);
+  border-color: var(--brand);
+}
+
+/* 모달 모핑 */
+.modal__backdrop {
+  transition: opacity 0.35s var(--ease-morph);
+}
+
+.modal.is-open .modal__backdrop {
+  animation: morph-modal-backdrop 0.4s var(--ease-morph) both;
+}
+
+.modal__panel {
+  transform: scale(0.9) translateY(24px);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease-morph-spring),
+    opacity 0.35s var(--ease-morph);
+}
+
+.modal.is-open .modal__panel {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.modal__close:hover {
+  transform: rotate(90deg) scale(1.05);
+  transition: transform var(--duration-morph-fast) var(--ease-morph-spring);
+}
+
+/* 달력·플로우 */
+.cal-day:not(.empty) {
+  transition:
+    transform var(--duration-morph-fast) var(--ease-morph-spring),
+    background var(--transition),
+    box-shadow var(--duration-morph-fast) var(--ease-morph);
+}
+
+.cal-day:not(.empty):hover {
+  transform: scale(1.12);
+  z-index: 1;
+}
+
+.cal-day.today {
+  animation: morph-glow-pulse 2.5s ease-in-out infinite;
+}
+
+.flowline .node {
+  transition:
+    transform var(--duration-morph-fast) var(--ease-morph),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.flowline .node:hover {
+  transform: scale(1.06);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* XP · 프로그레스 바 */
+.xp-bar-fill,
+.bar-fill,
+.quest-xp-hud__fill {
+  transition: width 0.85s var(--ease-morph) !important;
+  transform-origin: left center;
+}
+
+body.is-motion-ready .bar,
+body.is-motion-ready .xp-bar-wrap .xp-bar-fill {
+  animation: morph-bar-grow 1s var(--ease-morph) 0.4s both;
+}
+
+.progress .bar {
+  transform-origin: left center;
+}
+
+/* TODO 체크 모핑 */
+.quest-todo__item:has(input:checked) {
+  animation: morph-check-pop 0.45s var(--ease-morph-spring);
+  border-color: rgba(62, 207, 142, 0.45);
+  background: var(--accent-soft);
+}
+
+.quest-todo__item input {
+  transition: transform 0.25s var(--ease-morph-spring);
+}
+
+.quest-todo__item input:checked {
+  animation: morph-check-pop 0.35s var(--ease-morph-spring);
+}
+
+/* 알림 */
+.alert.is-visible {
+  animation: morph-rise var(--duration-morph-fast) var(--ease-morph-spring) both;
+}
+
+/* 프로필 */
+.profile-avatar {
+  animation: morph-float 5s ease-in-out infinite;
+  transition: transform var(--duration-morph-fast) var(--ease-morph);
+}
+
+.profile-avatar:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.rank-card {
+  transition: transform var(--duration-morph-fast) var(--ease-morph);
+}
+
+.rank-card:hover {
+  transform: scale(1.03);
+}
+
+.badge {
+  transition: transform var(--duration-morph-fast) var(--ease-morph-spring);
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* 다음 추천 카드 */
+.next-recipe__card {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) 0.15s both;
+  transition: transform var(--duration-morph-fast) var(--ease-morph);
+}
+
+.next-recipe__card:hover {
+  transform: scale(1.02);
+}
+
+.next-recipe__emoji {
+  display: inline-block;
+  animation: morph-float 3s ease-in-out infinite;
+}
+
+/* ——— 퀘스트 페이지 ——— */
+.screen:not(.hidden) {
+  animation: morph-rise var(--duration-morph) var(--ease-morph) both;
+}
+
+.screen .panel,
+.screen .npc-box,
+.screen .checklist-container {
+  animation: morph-scale-in var(--duration-morph) var(--ease-morph) 0.08s both;
+}
+
+.toast-overlay {
+  transition: opacity 0.3s var(--ease-morph), visibility 0.3s;
+}
+
+.toast-overlay.is-open .toast-panel {
+  animation: morph-scale-in 0.45s var(--ease-morph-spring) both;
+}
+
+.toast-panel {
+  transform-origin: center center;
+}
+
+.celebration-side:not(.hidden) {
+  animation: morph-scale-in 0.6s var(--ease-morph-spring) both;
+}
+
+.celebration-side__pulse {
+  animation: morph-float 2s ease-in-out infinite;
+}
+
+.timer-block:not(.hidden) {
+  animation: morph-rise var(--duration-morph-fast) var(--ease-morph) both;
+}
+
+.checklist-item {
+  transition:
+    background var(--transition),
+    transform var(--duration-morph-fast) var(--ease-morph);
+}
+
+.checklist-item:has(input:checked) {
+  animation: morph-check-pop 0.4s var(--ease-morph-spring);
+  background: var(--accent-soft);
+}
+
+.npc-avatar,
+#npc-face,
+#clean-npc-face {
+  transition: transform 0.4s var(--ease-morph-spring);
+}
+
+.rank-up {
+  animation: morph-check-pop 0.6s var(--ease-morph-spring) !important;
+}
+
+/* 로그인 */
+.page-login .login-panel {
+  animation: morph-scale-in 0.65s var(--ease-morph-spring) both;
+}
+
+.page-login .logo-badge {
+  animation: morph-float 4s ease-in-out 0.3s infinite;
+}
+
+/* 접근성 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html:not(.motion-enabled) body .wrap,
+  html:not(.motion-enabled) body .quest-wrap {
+    opacity: 1;
+  }
+
+  .morph-on-scroll {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

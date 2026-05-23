@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+  />
   <title>로그인 - CookQuest</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/login.css" />
+  <link rel="stylesheet" href="../assets/css/animations.css" />
 </head>
 <body class="page-login" data-page="login">
   <div class="login-wrap">
@@ -55,13 +60,21 @@
 
       <a class="link-muted" href="../mainpage/mainpage.html">메인으로 돌아가기</a>
 
-      <div class="hint-box">
-        해커톤 데모 계정<br />
-        아이디 <code>spacecat</code> · 비밀번호 <code>12345678</code>
-      </div>
+      <p class="hint-box hint-box--secure">
+        데모 계정 정보는 배포 환경 변수로만 관리합니다. 운영자에게 문의하세요.
+      </p>
     </div>
   </div>
 
+  <script src="../assets/js/data/constants.js"></script>
+  <script src="../assets/js/security.js"></script>
+  <script src="../assets/js/core/rank.js"></script>
+  <script src="../assets/js/core/profile.js"></script>
+  <script src="../assets/js/core/recipes.js"></script>
+  <script src="../assets/js/core/todo.js"></script>
+  <script src="../assets/js/core/todo-ui.js"></script>
+  <script src="../assets/js/ui-feedback.js"></script>
+  <script src="../assets/js/motion.js"></script>
   <script src="../assets/js/cookquest.js"></script>
 </body>
 </html>

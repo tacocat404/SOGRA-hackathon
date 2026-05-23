@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+  />
+  <title>토마토 파스타 퀘스트 — CookQuest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../계란찜/css/egg-steam.css" />
+  <link rel="stylesheet" href="css/tomato-pasta.css" />
+  <link rel="stylesheet" href="../../assets/css/animations.css" />
+</head>
+<body data-login-path="../../login/login.html" data-recipe="tomato-pasta">
+  <div class="quest-wrap">
+    <header class="quest-nav">
+      <div class="quest-logo">
+        <span class="quest-logo-badge" aria-hidden="true">🍝</span>
+        <span>토마토 파스타 퀘스트</span>
+      </div>
+      <a href="../../mainpage/mainpage.html">← 메인</a>
+    </header>
+
+    <section id="s0" class="screen">
+      <span class="tier-badge tier-badge--bronze">🥉 브론즈 티어 레시피</span>
+      <h1>원팬 토마토 파스타</h1>
+      <p class="info-text">CookQuest 미션 — 재료 계량부터 설거지까지 한 번에 완료하세요.</p>
+
+      <div class="panel info-card">
+        <h3>레시피 스펙</h3>
+        <div class="info-grid">
+          <div><strong>난이도</strong><br />브론즈</div>
+          <div><strong>소요</strong><br />약 5분</div>
+          <div><strong>도구</strong><br />프라이팬</div>
+          <div><strong>보너스</strong><br />설거지 스트릭</div>
+        </div>
+      </div>
+
+      <div class="panel xp-guide" id="intro-xp-guide" aria-label="획득 가능 경험치">
+        <h3>획득 가능 XP</h3>
+        <p class="xp-guide__max">최대 <strong id="intro-xp-max">125</strong> XP</p>
+        <ul class="xp-guide__list" id="intro-xp-list"></ul>
+      </div>
+
+      <button type="button" class="btn btn-main btn-block" id="btn-start">조리 시작</button>
+    </section>
+
+    <section id="s-cook" class="screen hidden">
+      <div id="npc-panel" class="npc-box">
+        <div id="npc-face" class="npc-avatar" aria-hidden="true">🧑‍🍳</div>
+        <div>
+          <div class="npc-name" id="npc-name">요리 코치</div>
+          <div class="npc-text" id="npc-text">정량 계량과 불 조절이 원팬 파스타의 핵심이에요.</div>
+        </div>
+      </div>
+
+      <aside class="quest-xp-hud" id="quest-xp-hud" aria-live="polite">
+        <div class="quest-xp-hud__head">
+          <span class="quest-xp-hud__label">이번 퀘스트 XP</span>
+          <span class="quest-xp-hud__value"><strong id="hud-xp-current">0</strong> / <span id="hud-xp-max">125</span></span>
+        </div>
+        <div class="quest-xp-hud__bar" aria-hidden="true">
+          <div class="quest-xp-hud__fill" id="hud-xp-fill"></div>
+        </div>
+      </aside>
+
+      <h2 id="cook-title">STEP 1</h2>
+      <p id="cook-desc" class="info-text">준비 중…</p>
+      <p class="cook-step-meta" id="cook-step-time">조리 시간: —</p>
+
+      <div id="checklist-zone" class="panel checklist-container">
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 파스타면 1인분 · 토마토 소스 200g
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 물 350ml 계량
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 면수용 소금 0.3큰술
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 올리브유 · 치즈 · 후추
+        </label>
+      </div>
+
+      <div class="cook-stage-row">
+        <div id="stage-zone" class="stage pasta-stage hidden" aria-label="조리 애니메이션">
+          <div id="water-layer" class="water-layer"></div>
+          <div id="sauce-stream" class="sauce-stream"></div>
+
+          <div id="steam-engine" class="steam-container">
+            <div class="steam-particle sp--1"></div>
+            <div class="steam-particle sp--2"></div>
+            <div class="steam-particle sp--3"></div>
+          </div>
+
+          <div id="break-box" class="break-box">
+            <div class="n-half n-left"></div>
+            <div class="n-half n-right"></div>
+          </div>
+
+          <div id="noodle-pool" class="noodle-pool"></div>
+          <div id="garnish-shaker" class="garnish-shaker">SHAKE</div>
+          <div id="plate-garnish-zone" class="plate-garnish-zone"></div>
+          <div id="chopstick-tool" class="chopstick-tool"></div>
+        </div>
+
+        <aside id="celebration-side" class="celebration-side celebration-side--pasta hidden" aria-live="polite" aria-hidden="true">
+          <div class="celebration-side__pulse" aria-hidden="true">🎉</div>
+          <p class="celebration-side__title">조리 성공!</p>
+          <p class="celebration-side__sub">토마토 파스타 완성</p>
+          <div class="celebration-burst" aria-hidden="true">
+            <span class="celeb-emoji celeb-emoji--1">🍝</span>
+            <span class="celeb-emoji celeb-emoji--2">🍅</span>
+            <span class="celeb-emoji celeb-emoji--3">✨</span>
+            <span class="celeb-emoji celeb-emoji--4">🥳</span>
+          </div>
+          <p class="celebration-side__cheer">맛있게 드세요!</p>
+        </aside>
+      </div>
+
+      <div id="timer-ui" class="timer-block hidden">
+        <div class="bar-wrap"><div id="timer-bar" class="bar-fill"></div></div>
+        <div id="timer-text" class="timer-text">남은 시간: --</div>
+      </div>
+
+      <div id="cook-log" class="cook-log" role="status" aria-live="polite"></div>
+
+      <div class="quest-actions">
+        <button type="button" class="btn btn-main btn-block" id="btn-next">다음 단계</button>
+        <button type="button" class="btn btn-accent btn-block hidden" id="btn-eat">🍽️ 식사하기</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-give-up">요리 포기하기</button>
+      </div>
+    </section>
+
+    <section id="s-clean" class="screen hidden">
+      <div id="clean-npc-panel" class="npc-box">
+        <div id="clean-npc-face" class="npc-avatar" aria-hidden="true">🙂</div>
+        <div>
+          <div class="npc-name" style="color:#9ec5ff">설거지 스트릭</div>
+          <div class="npc-text" id="clean-npc-text">식사 후 프라이팬·젓가락·그릇을 깨끗이 씻어 주세요!</div>
+        </div>
+      </div>
+
+      <h2>뒷정리 퀘스트</h2>
+      <p class="info-text text-warn">오래 미루면 패널티가 적용됩니다.</p>
+
+      <div class="panel checklist-container is-visible">
+        <label class="checklist-item">
+          <input type="checkbox" id="c-pan" /> 프라이팬 세척
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" id="c-sticks" /> 젓가락 세척
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" id="c-plate" /> 식사 그릇 세척
+        </label>
+      </div>
+
+      <h3 id="clean-timer-indicator">패널티까지: 8초</h3>
+
+      <button type="button" class="btn btn-main btn-block" id="btn-finish-clean" disabled>
+        결과 보기
+      </button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-give-up-clean">요리 포기하기</button>
+    </section>
+
+    <section id="s-result" class="screen hidden">
+      <h2>퀘스트 완료</h2>
+      <p class="info-text">조리와 뒷정리를 마쳤습니다. XP가 적립됐어요.</p>
+
+      <div class="panel economy-receipt">
+        <h3 style="text-align:center;margin-top:0">자취 가계 영수증</h3>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row">
+          <span>원팬 직접 요리</span>
+          <span style="color:#9ec5ff">2,500원</span>
+        </div>
+        <div class="receipt-row">
+          <span>이탈리안 배달</span>
+          <span class="text-warn">19,000원</span>
+        </div>
+        <p class="receipt-note">*배달팁·사이드 포함</p>
+        <div class="receipt-divider"></div>
+        <div class="saving-highlight">배달 대비 +16,500원 절약</div>
+      </div>
+
+      <div class="panel next-recipe-panel" id="result-next-recipe" aria-live="polite"></div>
+
+      <div class="panel xp-card">
+        <h3 class="xp-card__title">요리 후 획득 XP</h3>
+        <p class="xp-card__total">총 <strong id="result-xp-total">0</strong> XP</p>
+        <ul class="xp-breakdown" id="result-xp-breakdown"></ul>
+        <div class="receipt-divider"></div>
+        <div id="lvl-badge" class="lvl-badge">🥉 브론즈 티어</div>
+        <div class="xp-track"><div id="xp-fill-node" class="xp-fill"></div></div>
+        <div id="xp-string" class="xp-string">1,280 XP</div>
+      </div>
+
+      <div class="quest-actions">
+        <a class="btn btn-main btn-block" href="../../mainpage/mainpage.html" style="display:flex;align-items:center;justify-content:center;padding:12px;border-radius:var(--radius-sm)">메인으로</a>
+      </div>
+    </section>
+  </div>
+
+  <div id="quest-toast" class="toast-overlay" aria-hidden="true" role="dialog">
+    <div class="toast-panel">
+      <p id="toast-message"></p>
+      <button type="button" class="btn btn-main btn-block" id="toast-ok">확인</button>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/constants.js"></script>
+  <script src="../../assets/js/security.js"></script>
+  <script src="../../assets/js/core/rank.js"></script>
+  <script src="../../assets/js/core/profile.js"></script>
+  <script src="../../assets/js/core/recipes.js"></script>
+  <script src="../../assets/js/core/todo.js"></script>
+  <script src="../../assets/js/core/todo-ui.js"></script>
+  <script src="../../assets/js/ui-feedback.js"></script>
+  <script src="../../assets/js/quest-xp.js"></script>
+  <script src="../../assets/js/auth-guard.js"></script>
+  <script src="../../assets/js/quest-bridge.js"></script>
+  <script src="../../assets/js/motion.js"></script>
+  <script src="js/tomato-pasta.js"></script>
+</body>
+</html>

@@ -12,9 +12,8 @@ alwaysApply: true
 ## 반드시 지킬 것
 
 1. 계란찜(및 `recipes/` 하위) 작업은 **`recipes/계란찜/`** 에만 둔다.
-2. 사용자가 **“병합해줘” / “연결해줘”** 등 명시하기 전까지:
-   - `mainpage/`, `login/`, `profile/`, `assets/js/cookquest.js` 에 링크·라우트·import 추가 **하지 않는다**
-   - 기존 메인 플로우를 바꾸지 **않는다**
+2. 새 레시피 연동 시 `assets/js/data/constants.js` 의 `RECIPE_PAGE_PATHS`·`RECIPE_CATALOG` 만 수정하고, 레시피 HTML에는 공통 core 스크립트 + `quest-xp.js` 를 로드한다.
+3. 앱 로직은 `assets/js/cookquest.js`(UI)와 `assets/js/core/*`(도메인)에 둔다. 사용하지 않는 ES module(`pages/*.js` 등)은 추가하지 않는다.
 3. 전달받은 HTML은 `recipes/계란찜/계란찜.html` **교체**만 한다 (필요 시 `recipes/계란찜/` 내 부속 CSS·JS 추가는 허용).
 
 ## 병합 허용 시점

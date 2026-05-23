@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+  />
   <title>계란찜 퀘스트 — CookQuest</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="../../assets/css/tokens.css" />
   <link rel="stylesheet" href="css/egg-steam.css" />
+  <link rel="stylesheet" href="../../assets/css/animations.css" />
 </head>
-<body>
+<body data-login-path="../../login/login.html">
   <div class="quest-wrap">
     <header class="quest-nav">
       <div class="quest-logo">
@@ -34,6 +39,12 @@
         </div>
       </div>
 
+      <div class="panel xp-guide" id="intro-xp-guide" aria-label="획득 가능 경험치">
+        <h3>획득 가능 XP</h3>
+        <p class="xp-guide__max">최대 <strong id="intro-xp-max">130</strong> XP</p>
+        <ul class="xp-guide__list" id="intro-xp-list"></ul>
+      </div>
+
       <button type="button" class="btn btn-main btn-block" id="btn-start">조리 시작</button>
     </section>
 
@@ -47,8 +58,19 @@
         </div>
       </div>
 
+      <aside class="quest-xp-hud" id="quest-xp-hud" aria-live="polite">
+        <div class="quest-xp-hud__head">
+          <span class="quest-xp-hud__label">이번 퀘스트 XP</span>
+          <span class="quest-xp-hud__value"><strong id="hud-xp-current">0</strong> / <span id="hud-xp-max">130</span></span>
+        </div>
+        <div class="quest-xp-hud__bar" aria-hidden="true">
+          <div class="quest-xp-hud__fill" id="hud-xp-fill"></div>
+        </div>
+      </aside>
+
       <h2 id="cook-title">STEP 1</h2>
       <p id="cook-desc" class="info-text">준비 중…</p>
+      <p class="cook-step-meta" id="cook-step-time">조리 시간: —</p>
 
       <div id="checklist-zone" class="panel checklist-container">
         <label class="checklist-item">
@@ -154,6 +176,7 @@
       <div class="quest-actions">
         <button type="button" class="btn btn-main btn-block" id="btn-next">다음 단계</button>
         <button type="button" class="btn btn-accent btn-block hidden" id="btn-eat">🍽️ 식사하기</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-give-up">요리 포기하기</button>
       </div>
     </section>
 
@@ -187,6 +210,7 @@
       <button type="button" class="btn btn-main btn-block" id="btn-finish-clean" disabled>
         결과 보기
       </button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-give-up-clean">요리 포기하기</button>
     </section>
 
     <!-- 결과 -->
@@ -210,15 +234,20 @@
         <div class="saving-highlight">배달 대비 +16,800원 절약</div>
       </div>
 
+      <div class="panel next-recipe-panel" id="result-next-recipe" aria-live="polite"></div>
+
       <div class="panel xp-card">
+        <h3 class="xp-card__title">요리 후 획득 XP</h3>
+        <p class="xp-card__total">총 <strong id="result-xp-total">0</strong> XP</p>
+        <ul class="xp-breakdown" id="result-xp-breakdown"></ul>
+        <div class="receipt-divider"></div>
         <div id="lvl-badge" class="lvl-badge">🥇 골드 티어</div>
         <div class="xp-track"><div id="xp-fill-node" class="xp-fill"></div></div>
         <div id="xp-string" class="xp-string">1,280 XP</div>
       </div>
 
       <div class="quest-actions">
-        <button type="button" class="btn btn-main btn-block" id="btn-restart">다시 도전</button>
-        <a class="btn btn-ghost btn-block" href="../../mainpage/mainpage.html" style="display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm)">메인으로</a>
+        <a class="btn btn-main btn-block" href="../../mainpage/mainpage.html" style="display:flex;align-items:center;justify-content:center;padding:12px;border-radius:var(--radius-sm)">메인으로</a>
       </div>
     </section>
   </div>
@@ -231,6 +260,18 @@
     </div>
   </div>
 
+  <script src="../../assets/js/data/constants.js"></script>
+  <script src="../../assets/js/security.js"></script>
+  <script src="../../assets/js/core/rank.js"></script>
+  <script src="../../assets/js/core/profile.js"></script>
+  <script src="../../assets/js/core/recipes.js"></script>
+  <script src="../../assets/js/core/todo.js"></script>
+  <script src="../../assets/js/core/todo-ui.js"></script>
+  <script src="../../assets/js/ui-feedback.js"></script>
+  <script src="../../assets/js/quest-xp.js"></script>
+  <script src="../../assets/js/auth-guard.js"></script>
+  <script src="../../assets/js/quest-bridge.js"></script>
+  <script src="../../assets/js/motion.js"></script>
   <script src="js/egg-steam.js"></script>
 </body>
 </html>

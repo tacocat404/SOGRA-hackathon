@@ -1,8 +1,24 @@
 /**
- * 계란찜 퀘스트 — CookQuest (recipes/계란찜 전용, 메인 앱 미연동)
+ * 계란찜 퀘스트 — CookQuest (recipes/계란찜 전용)
  */
 (function () {
   "use strict";
+
+  var XP = {
+    PREP: 15,
+    STEP: 5,
+    COOK_SUCCESS: 100,
+  };
+
+  var MAX_QUEST_XP = XP.PREP + XP.STEP * 3 + XP.COOK_SUCCESS;
+
+  var XP_GUIDE = [
+    { label: "재료 준비 완료", amount: XP.PREP },
+    { label: "2단계: 계란물 섞기", amount: XP.STEP },
+    { label: "3단계: 고명 & 랩 밀봉", amount: XP.STEP },
+    { label: "4단계: 전자레인지 가열", amount: XP.STEP },
+    { label: "조리 성공", amount: XP.COOK_SUCCESS },
+  ];
 
   var PIPELINE = [
     {
@@ -44,12 +60,36 @@
     penaltyLevel: 0,
     cleanInterval: null,
     successPhase: false,
+    sessionXp: 0,
+    xpBreakdown: [],
+    awardedPrep: false,
+    awardedSteps: { 1: false, 2: false, 3: false },
+    awardedCookSuccess: false,
+    xpCommitted: false,
   };
 
   var dom = {};
 
   function $(id) {
     return document.getElementById(id);
+  }
+
+  var Xp = window.CookQuestXp;
+
+  function formatXp(n) {
+    return Xp ? Xp.formatXp(n) : Number(n).toLocaleString("ko-KR");
+  }
+
+  function getBaseXp() {
+    return Xp ? Xp.getBaseXp() : 1280;
+  }
+
+  function commitXp(amount) {
+    return Xp ? Xp.commitXp(amount) : getBaseXp();
+  }
+
+  function getXpProgress(xp) {
+    return Xp ? Xp.getXpProgress(xp) : { percent: 0, needXp: 0, rangeEnd: 0 };
   }
 
   function cacheDom() {
@@ -61,8 +101,11 @@
     dom.btnNext = $("btn-next");
     dom.btnEat = $("btn-eat");
     dom.btnFinishClean = $("btn-finish-clean");
+    dom.btnGiveUp = $("btn-give-up");
+    dom.btnGiveUpClean = $("btn-give-up-clean");
     dom.cTitle = $("cook-title");
     dom.cDesc = $("cook-desc");
+    dom.cStepTime = $("cook-step-time");
     dom.cLog = $("cook-log");
     dom.tText = $("timer-text");
     dom.tBar = $("timer-bar");
@@ -87,6 +130,119 @@
     dom.toast = $("quest-toast");
     dom.toastMsg = $("toast-message");
     dom.toastOk = $("toast-ok");
+    dom.hudXpCurrent = $("hud-xp-current");
+    dom.hudXpMax = $("hud-xp-max");
+    dom.hudXpFill = $("hud-xp-fill");
+    dom.introXpList = $("intro-xp-list");
+    dom.introXpMax = $("intro-xp-max");
+    dom.resultXpTotal = $("result-xp-total");
+    dom.resultXpBreakdown = $("result-xp-breakdown");
+  }
+
+  function renderIntroXpGuide() {
+    if (dom.introXpMax) dom.introXpMax.textContent = String(MAX_QUEST_XP);
+    if (!dom.introXpList) return;
+    dom.introXpList.replaceChildren();
+    XP_GUIDE.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item.label + " +" + item.amount + " XP";
+      dom.introXpList.appendChild(li);
+    });
+  }
+
+  function renderXpHud() {
+    if (dom.hudXpCurrent) dom.hudXpCurrent.textContent = String(state.sessionXp);
+    if (dom.hudXpMax) dom.hudXpMax.textContent = String(MAX_QUEST_XP);
+    if (dom.hudXpFill) {
+      var pct = MAX_QUEST_XP > 0 ? (state.sessionXp / MAX_QUEST_XP) * 100 : 0;
+      dom.hudXpFill.style.width = Math.min(100, pct) + "%";
+    }
+  }
+
+  function awardXp(label, amount, awardKey) {
+    if (amount <= 0) return false;
+
+    if (awardKey === "prep") {
+      if (state.awardedPrep) return false;
+      state.awardedPrep = true;
+    } else if (awardKey === "cook") {
+      if (state.awardedCookSuccess) return false;
+      state.awardedCookSuccess = true;
+    } else if (awardKey && awardKey.indexOf("step-") === 0) {
+      var stepIdx = awardKey.replace("step-", "");
+      if (state.awardedSteps[stepIdx]) return false;
+      state.awardedSteps[stepIdx] = true;
+    }
+
+    state.sessionXp += amount;
+    state.xpBreakdown.push({ label: label, amount: amount });
+    renderXpHud();
+    return true;
+  }
+
+  function updateStepTimeDisplay(frame) {
+    if (!dom.cStepTime) return;
+    if (frame.act === "interactive-check") {
+      dom.cStepTime.textContent = "조리 시간: 체크리스트 (자유 진행)";
+      return;
+    }
+    if (frame.time > 0) {
+      dom.cStepTime.textContent = "조리 시간: " + frame.time + "초";
+      return;
+    }
+    dom.cStepTime.textContent = "조리 시간: —";
+  }
+
+  function renderResultXpBreakdown() {
+    if (dom.resultXpTotal) {
+      dom.resultXpTotal.textContent = formatXp(state.sessionXp);
+    }
+    if (!dom.resultXpBreakdown) return;
+    dom.resultXpBreakdown.replaceChildren();
+    if (state.xpBreakdown.length === 0) {
+      var empty = document.createElement("li");
+      empty.className = "xp-breakdown__empty";
+      empty.textContent = "획득한 XP가 없습니다.";
+      dom.resultXpBreakdown.appendChild(empty);
+      return;
+    }
+    state.xpBreakdown.forEach(function (row) {
+      var li = document.createElement("li");
+      var label = document.createElement("span");
+      label.textContent = row.label;
+      var amt = document.createElement("strong");
+      amt.textContent = "+" + row.amount + " XP";
+      li.appendChild(label);
+      li.appendChild(amt);
+      dom.resultXpBreakdown.appendChild(li);
+    });
+    var totalLi = document.createElement("li");
+    totalLi.className = "xp-breakdown__sum";
+    var totalLabel = document.createElement("span");
+    totalLabel.textContent = "합계";
+    var totalAmt = document.createElement("strong");
+    totalAmt.textContent = "+" + formatXp(state.sessionXp) + " XP";
+    totalLi.appendChild(totalLabel);
+    totalLi.appendChild(totalAmt);
+    dom.resultXpBreakdown.appendChild(totalLi);
+  }
+
+  function giveUpQuest() {
+    if (
+      !confirm(
+        "요리를 포기할까요?\n요리 단계에서 얻은 XP는 반영되지 않습니다."
+      )
+    ) {
+      return;
+    }
+    clearInterval(state.loopInterval);
+    clearInterval(state.cleanInterval);
+    state.sessionXp = 0;
+    state.xpBreakdown = [];
+    state.awardedPrep = false;
+    state.awardedSteps = { 1: false, 2: false, 3: false };
+    state.awardedCookSuccess = false;
+    window.location.href = "../../mainpage/mainpage.html";
   }
 
   function setLog(msg, isWarn) {
@@ -147,16 +303,21 @@
     }
 
     if (state.checkedItems === 4) {
+      if (awardXp("재료 준비 완료", XP.PREP, "prep")) {
+        setLog("전처리 검증 성공! +" + XP.PREP + " XP · 다음 단계를 진행하세요.");
+      } else {
+        setLog("전처리 검증 성공! 다음 단계를 진행하세요.");
+      }
       setNpc("👨‍🍳", "전처리 완료! 2단계로 넘어갑니다.");
-      setLog("전처리 검증 성공! 다음 단계를 진행하세요.");
       dom.btnNext.disabled = false;
       dom.btnNext.className = "btn btn-main";
+      dom.btnNext.style.opacity = "1";
       dom.btnNext.textContent = "다음 단계";
     } else {
       dom.btnNext.disabled = true;
       dom.btnNext.className = "btn btn-main";
       dom.btnNext.style.opacity = "0.5";
-      dom.btnNext.textContent = "준비 체크 중…";
+      dom.btnNext.textContent = "준비 체크 중… (" + state.checkedItems + "/4)";
     }
   }
 
@@ -241,6 +402,17 @@
     });
   }
 
+  function onTimedStepComplete(frame) {
+    var stepKey = String(state.pointer);
+    if (state.pointer >= 1 && state.pointer <= 3) {
+      if (awardXp(frame.title + " 완료", XP.STEP, "step-" + stepKey)) {
+        setLog(frame.title + " 완료! +" + XP.STEP + " XP · 다음을 눌러 주세요.");
+        return;
+      }
+    }
+    setLog("단계 완료! 다음을 눌러 주세요.");
+  }
+
   function triggerVisualReactor(act) {
     if (act === "egg-mix") {
       resetCookingVisuals();
@@ -300,6 +472,7 @@
     var frame = PIPELINE[state.pointer];
     dom.cTitle.textContent = frame.title;
     dom.cDesc.textContent = frame.desc;
+    updateStepTimeDisplay(frame);
 
     if (frame.act === "interactive-check") {
       dom.clZone.classList.add("is-visible");
@@ -308,7 +481,7 @@
       dom.tText.classList.add("hidden");
       dom.btnNext.disabled = true;
       dom.btnNext.style.opacity = "0.5";
-      dom.btnNext.textContent = "준비 체크 중…";
+      dom.btnNext.textContent = "준비 체크 중… (0/4)";
       return;
     }
 
@@ -321,7 +494,7 @@
     dom.btnNext.textContent = "조리 중…";
 
     state.timeTick = frame.time;
-    dom.tText.textContent = "남은 시간: " + state.timeTick + "초";
+    dom.tText.textContent = "남은 시간: " + state.timeTick + "초 / " + frame.time + "초";
     dom.tBar.style.width = "100%";
 
     triggerVisualReactor(frame.act);
@@ -329,7 +502,8 @@
     clearInterval(state.loopInterval);
     state.loopInterval = setInterval(function () {
       state.timeTick--;
-      dom.tText.textContent = "남은 시간: " + state.timeTick + "초";
+      dom.tText.textContent =
+        "남은 시간: " + state.timeTick + "초 / " + frame.time + "초";
       dom.tBar.style.width = (state.timeTick / frame.time) * 100 + "%";
 
       if (frame.act === "wrap-seal" && state.timeTick === 2) {
@@ -340,13 +514,14 @@
       if (state.timeTick <= 0) {
         clearInterval(state.loopInterval);
         if (frame.act === "microwave-run") {
+          onTimedStepComplete(frame);
           triggerEatingPhase();
           return;
         }
+        onTimedStepComplete(frame);
         dom.btnNext.disabled = false;
         dom.btnNext.style.opacity = "1";
         dom.btnNext.textContent = "다음 단계";
-        setLog("단계 완료! 다음을 눌러 주세요.");
       }
     }, 1000);
   }
@@ -355,8 +530,17 @@
     if (state.successPhase) return;
     state.successPhase = true;
 
+    if (awardXp("조리 성공", XP.COOK_SUCCESS, "cook")) {
+      setNpc("🥳", "조리 성공! +" + XP.COOK_SUCCESS + " XP · 식사하기를 눌러 주세요!");
+    } else {
+      setNpc("🥳", "축하해요! 이제 식사하기를 눌러 드세요!");
+    }
+
     dom.cTitle.textContent = "조리 성공!";
     dom.cDesc.textContent = "폭신한 계란찜이 완성됐어요. 랩을 벗기고 식사해 보세요!";
+    if (dom.cStepTime) {
+      dom.cStepTime.textContent = "조리 시간: 완료";
+    }
     dom.btnNext.classList.add("hidden");
     dom.btnNext.disabled = true;
     dom.btnEat.classList.remove("hidden");
@@ -384,8 +568,13 @@
     showCelebration();
 
     dom.sEngine.classList.add("is-active", "is-burst");
-    setLog("🎉 완성! 랩을 벗기고 김이 올라옵니다.");
-    setNpc("🥳", "축하해요! 이제 식사하기를 눌러 드세요!");
+    setLog(
+      "🎉 완성! +" +
+        XP.COOK_SUCCESS +
+        " XP · 랩을 벗기고 김이 올라옵니다. (누적 " +
+        state.sessionXp +
+        " XP)"
+    );
   }
 
   function triggerEatingAnimation() {
@@ -439,7 +628,8 @@
           nFace.textContent = "🤬";
           nText.textContent = "설거지를 미루면 안 됩니다! 지금 정리하세요!";
           nText.className = "npc-text text-warn";
-          pText.innerHTML = '<span class="text-warn">주방장 경고 — 화면 흔들림 패널티</span>';
+          pText.textContent = "주방장 경고 — 화면 흔들림 패널티";
+          pText.className = "text-warn";
           nPanel.classList.add("mad-shake");
           dom.sClean.classList.add("mad-shake");
           clearInterval(state.cleanInterval);
@@ -460,39 +650,93 @@
       var nText = $("clean-npc-text");
       nText.textContent = "완벽한 뒷정리! 설거지 스트릭 보너스에 가까워졌어요.";
       nText.className = "npc-text text-accent";
-      $("clean-timer-indicator").innerHTML =
-        '<span class="text-accent">싱크대 정화 완료</span>';
+      var indicator = $("clean-timer-indicator");
+      if (indicator) {
+        indicator.textContent = "싱크대 정화 완료";
+        indicator.className = "text-accent";
+      }
       dom.btnFinishClean.disabled = false;
       dom.btnFinishClean.className = "btn btn-main btn-block";
     }
   }
 
   function triggerXpAnimate() {
+    var earned = state.sessionXp;
+    var baseXp = getBaseXp();
+    var newXp = earned > 0 ? commitXp(earned) : baseXp;
+    state.xpCommitted = true;
+
+    renderResultXpBreakdown();
+
     var xpBar = $("xp-fill-node");
     var badge = $("lvl-badge");
     var string = $("xp-string");
+    var progressBefore = getXpProgress(baseXp);
+    var progressAfter = getXpProgress(newXp);
+
+    var rankBefore = Xp ? Xp.getRankByXp(baseXp) : null;
+    if (badge && rankBefore) {
+      badge.textContent = rankBefore.icon + " " + rankBefore.title + " 티어";
+    }
+    if (string) {
+      string.textContent =
+        formatXp(baseXp) +
+        " / " +
+        formatXp(progressBefore.rangeEnd || progressBefore.needXp + baseXp) +
+        " XP";
+    }
+    if (xpBar) {
+      xpBar.style.width = progressBefore.percent + "%";
+    }
 
     setTimeout(function () {
-      xpBar.style.width = "85%";
-      string.textContent = "1,280 / 1,400 XP (플레티넘까지 120)";
+      if (xpBar) xpBar.style.width = progressAfter.percent + "%";
+      var rankAfter = Xp ? Xp.getRankByXp(newXp) : null;
+      if (string && progressAfter.needXp > 0) {
+        string.textContent =
+          formatXp(newXp) +
+          " / " +
+          formatXp(progressAfter.rangeEnd) +
+          " XP (" +
+          (progressAfter.next ? progressAfter.next.title : "다음 티어") +
+          "까지 " +
+          formatXp(progressAfter.needXp) +
+          ")";
+      } else if (string) {
+        string.textContent = formatXp(newXp) + " XP — 계란찜 퀘스트 완료!";
+      }
+      if (badge && rankAfter) {
+        badge.textContent = rankAfter.icon + " " + rankAfter.title + " 티어";
+      }
     }, 400);
 
     setTimeout(function () {
-      badge.textContent = "🥇 골드 티어 유지 +50 XP";
-      badge.classList.add("rank-up");
-      badge.style.transform = "scale(1.08)";
-      xpBar.style.transition = "none";
-      xpBar.style.width = "0%";
-      setTimeout(function () {
-        xpBar.style.transition = "width 1.2s cubic-bezier(0.1, 0.8, 0.3, 1)";
-        xpBar.style.width = "91%";
-        string.textContent = "1,330 XP — 계란찜 퀘스트 완료!";
-      }, 150);
-    }, 1800);
+      if (badge) {
+        badge.textContent =
+          earned > 0
+            ? "🎉 퀘스트 완료 +" + formatXp(earned) + " XP"
+            : badge.textContent;
+        badge.classList.add("rank-up");
+        badge.style.transform = "scale(1.08)";
+      }
+    }, 1200);
+
+    if (window.CookQuest && CookQuest.renderResultNextRecipe) {
+      CookQuest.renderResultNextRecipe("result-next-recipe", "계란찜", {
+        applyQuestCompletion: true,
+      });
+    }
   }
 
   function bindEvents() {
     dom.btnStart.addEventListener("click", function () {
+      state.sessionXp = 0;
+      state.xpBreakdown = [];
+      state.awardedPrep = false;
+      state.awardedSteps = { 1: false, 2: false, 3: false };
+      state.awardedCookSuccess = false;
+      state.xpCommitted = false;
+      renderXpHud();
       dom.s0.classList.add("hidden");
       dom.sCook.classList.remove("hidden");
       executePipelineEngine();
@@ -512,11 +756,19 @@
     dom.btnEat.addEventListener("click", triggerEatingAnimation);
 
     dom.btnFinishClean.addEventListener("click", function () {
+      if (state.xpCommitted) return;
       clearInterval(state.cleanInterval);
       dom.sClean.classList.add("hidden");
       dom.sResult.classList.remove("hidden");
       triggerXpAnimate();
     });
+
+    if (dom.btnGiveUp) {
+      dom.btnGiveUp.addEventListener("click", giveUpQuest);
+    }
+    if (dom.btnGiveUpClean) {
+      dom.btnGiveUpClean.addEventListener("click", giveUpQuest);
+    }
 
     document.querySelectorAll("[data-check]").forEach(function (cb) {
       cb.addEventListener("change", function () {
@@ -528,13 +780,6 @@
       var el = $(id);
       if (el) el.addEventListener("change", verifyCleanQuest);
     });
-
-    var btnRestart = $("btn-restart");
-    if (btnRestart) {
-      btnRestart.addEventListener("click", function () {
-        location.reload();
-      });
-    }
   }
 
   function init() {
@@ -543,6 +788,8 @@
       console.error("[egg-steam] 필수 DOM을 찾을 수 없습니다. js/html 경로를 확인하세요.");
       return;
     }
+    renderIntroXpGuide();
+    renderXpHud();
     bindEvents();
     dom.btnNext.disabled = true;
     dom.btnNext.style.opacity = "0.5";

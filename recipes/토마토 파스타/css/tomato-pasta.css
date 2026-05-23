@@ -1,0 +1,355 @@
+/* 토마토 파스타 — CookQuest 다크 테마 (공통 UI는 egg-steam.css) */
+
+.tier-badge--bronze {
+  border-color: rgba(205, 127, 50, 0.45);
+  color: #e8a54b;
+  background: rgba(205, 127, 50, 0.12);
+}
+
+/* 원팬 무대 */
+.pasta-stage.stage {
+  width: min(360px, 92vw);
+  height: min(360px, 92vw);
+  margin: var(--space-md) auto;
+  position: relative;
+  background: #2b2f36;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.85),
+    0 12px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  border: 14px solid #14171c;
+  box-sizing: border-box;
+}
+
+.pasta-stage.hidden {
+  display: none !important;
+}
+
+.water-layer {
+  width: 100%;
+  height: 100%;
+  background: rgba(49, 130, 246, 0.25);
+  transition: all 1s ease;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+}
+
+.water-layer.boiling-active {
+  opacity: 1;
+  animation: boilWater 0.08s infinite alternate;
+}
+
+@keyframes boilWater {
+  0% {
+    transform: translate(1px, 1px);
+  }
+  100% {
+    transform: translate(-1px, -1px);
+  }
+}
+
+.water-layer.is-sauce {
+  background: rgba(201, 42, 42, 0.92);
+  animation: none;
+}
+
+.break-box {
+  position: absolute;
+  width: 220px;
+  height: 60px;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: none;
+}
+
+.n-half {
+  position: absolute;
+  width: 105px;
+  height: 5px;
+  background: #ffd43b;
+  border-radius: 2px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.n-left {
+  left: 0;
+  transform-origin: right center;
+}
+
+.n-right {
+  right: 0;
+  transform-origin: left center;
+}
+
+.snap-left {
+  transform: rotate(35deg) translateY(80px);
+  opacity: 0;
+}
+
+.snap-right {
+  transform: rotate(-35deg) translateY(80px);
+  opacity: 0;
+}
+
+.noodle-pool {
+  position: absolute;
+  inset: 20px;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.noodle-pool.pool-stirring .strand {
+  animation: noodleWiggle 0.6s ease-in-out infinite alternate;
+}
+
+.strand {
+  position: absolute;
+  background: #ffe066;
+  border-radius: 2px;
+  height: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes noodleWiggle {
+  0% {
+    transform: translate(0, 0) rotate(var(--r)) scaleX(1);
+  }
+  100% {
+    transform: translate(8px, -6px) rotate(calc(var(--r) + 8deg)) scaleX(1.05);
+  }
+}
+
+.sauce-stream {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 120px;
+  background: linear-gradient(#a61e1e, var(--danger));
+  border-radius: 0 0 40px 40px;
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.sauce-stream.pour-animation {
+  animation: streamFall 1.2s ease-in-out forwards;
+}
+
+@keyframes streamFall {
+  0% {
+    top: -120px;
+    opacity: 0;
+  }
+  30% {
+    top: 0;
+    opacity: 1;
+    height: 200px;
+  }
+  70% {
+    top: 60px;
+    opacity: 1;
+    height: 120px;
+  }
+  100% {
+    top: 360px;
+    opacity: 0;
+  }
+}
+
+.pasta-stage .steam-container {
+  position: absolute;
+  width: 120px;
+  height: 100px;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 25;
+  display: none;
+}
+
+.pasta-stage .steam-container.is-active {
+  display: block;
+}
+
+.pasta-stage .steam-particle {
+  position: absolute;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: riseSteam 1.8s infinite ease-out;
+  opacity: 0;
+}
+
+.pasta-stage .steam-particle.sp--1 {
+  left: 20px;
+  width: 36px;
+  animation-delay: 0s;
+}
+
+.pasta-stage .steam-particle.sp--2 {
+  left: 55px;
+  width: 42px;
+  animation-delay: 0.3s;
+}
+
+.pasta-stage .steam-particle.sp--3 {
+  left: 88px;
+  width: 32px;
+  animation-delay: 0.6s;
+}
+
+@keyframes riseSteam {
+  0% {
+    transform: translateY(0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-50px) scale(1.3) translateX(12px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-110px) scale(1.9) translateX(-12px);
+    opacity: 0;
+  }
+}
+
+.chopstick-tool {
+  width: 6px;
+  height: 170px;
+  background: linear-gradient(#c5a059, #8b6914);
+  position: absolute;
+  right: -40px;
+  top: 30px;
+  transform: rotate(15deg);
+  transform-origin: top center;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: 2px;
+}
+
+.chopstick-tool.stir-active {
+  opacity: 1;
+  animation: fastStir 0.5s ease-in-out infinite;
+  right: 130px;
+  top: 50px;
+}
+
+@keyframes fastStir {
+  0% {
+    transform: translate(0, 0) rotate(15deg);
+  }
+  50% {
+    transform: translate(-30px, 25px) rotate(35deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(15deg);
+  }
+}
+
+.garnish-shaker {
+  position: absolute;
+  width: 50px;
+  height: 80px;
+  background: var(--surface-2);
+  border: 3px solid var(--line-strong);
+  border-radius: 8px;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  z-index: 40;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+
+.garnish-shaker.shaker-active {
+  opacity: 1;
+  top: 30px;
+  animation: shakeJar 0.4s infinite alternate;
+}
+
+@keyframes shakeJar {
+  0% {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(20deg);
+  }
+}
+
+.falling-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.falling-particle.drop-p {
+  animation: fallP 0.6s linear forwards;
+}
+
+@keyframes fallP {
+  0% {
+    transform: translateY(60px) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(180px) translateX(var(--offset));
+    opacity: 0.9;
+  }
+}
+
+.plate-garnish-zone {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.plate-garnish-zone.is-visible {
+  opacity: 1;
+}
+
+.plate-garnish-zone .g-fixed {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.pasta-stage.eat-vanish .water-layer,
+.pasta-stage.eat-vanish .noodle-pool,
+.pasta-stage.eat-vanish .plate-garnish-zone {
+  transform: scale(0.01);
+  opacity: 0;
+  transition: all 0.8s ease-in;
+}
+
+.celebration-side--pasta .celebration-side__title {
+  color: #ff8787;
+}

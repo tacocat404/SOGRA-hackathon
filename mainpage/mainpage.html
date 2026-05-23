@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+  />
   <title>CookQuest - 자취생 요리 코치</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/animations.css" />
 </head>
 <body data-page="main">
   <div class="page-shell">
@@ -20,7 +25,7 @@
       </a>
       <div class="nav-right">
         <a class="btn btn-ghost" href="../login/login.html" id="loginBtn">로그인</a>
-        <button type="button" class="btn btn-main">지금 시작</button>
+        <button type="button" class="btn btn-main" id="navStartBtn">지금 시작</button>
       </div>
     </nav>
 
@@ -40,7 +45,7 @@
         </div>
         <div class="hero-cta">
           <button type="button" class="btn btn-main" id="startCookBtn">요리 시작하기</button>
-          <button type="button" class="btn btn-ghost">데모 보기</button>
+          <button type="button" class="btn btn-ghost" id="demoScrollBtn">데모 보기</button>
         </div>
       </article>
 
@@ -105,8 +110,16 @@
         <div class="recipes" id="mainRecipeList"></div>
       </div>
 
-      <div class="panel card">
-        <h3>요리 완료 직전 실전 팁</h3>
+      <div class="panel card" id="quest-todo">
+        <h3>오늘의 퀘스트 TODO</h3>
+        <p class="muted">부족한 재료를 챙기고, 추천 요리를 완성하면 보너스 XP를 받아요 (티어 충족 시)</p>
+        <div class="quest-todo-lock hidden" id="mainTodoLock">
+          <p class="muted">로그인하면 나만의 TODO가 표시돼요</p>
+          <a class="btn btn-main btn-block" href="../login/login.html" id="mainTodoLoginBtn">로그인</a>
+        </div>
+        <div class="quest-todo" id="mainTodoList" aria-live="polite"></div>
+
+        <h3 style="margin-top: 20px">요리 완료 직전 실전 팁</h3>
         <p class="muted">상태 감지형 팁으로 마지막 실패를 막습니다.</p>
         <div class="quest-box">
           <p>기름이 많아요 → 키친타월로 닦고 재료 투입</p>
@@ -140,7 +153,7 @@
         <h3>배달 대신, 오늘 한 끼 퀘스트 완료</h3>
         <p class="muted">요리를 "해야 하는 일"에서 "깨고 싶은 미션"으로 바꿉니다.</p>
       </div>
-      <button type="button" class="btn btn-main">메인 퀘스트 시작</button>
+      <button type="button" class="btn btn-main" id="footerStartBtn">메인 퀘스트 시작</button>
     </section>
   </div>
 
@@ -180,6 +193,15 @@
     </div>
   </div>
 
+  <script src="../assets/js/data/constants.js"></script>
+  <script src="../assets/js/security.js"></script>
+  <script src="../assets/js/core/rank.js"></script>
+  <script src="../assets/js/core/profile.js"></script>
+  <script src="../assets/js/core/recipes.js"></script>
+  <script src="../assets/js/core/todo.js"></script>
+  <script src="../assets/js/core/todo-ui.js"></script>
+  <script src="../assets/js/ui-feedback.js"></script>
+  <script src="../assets/js/motion.js"></script>
   <script src="../assets/js/cookquest.js"></script>
 </body>
 </html>

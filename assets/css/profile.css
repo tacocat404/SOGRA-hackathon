@@ -172,11 +172,27 @@
   margin-bottom: 0;
 }
 
+.section-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
 .btn-add {
   flex-shrink: 0;
   padding: 8px 14px;
   font-size: 13px;
   white-space: nowrap;
+}
+
+.btn-add--danger {
+  border-color: rgba(255, 107, 138, 0.35);
+  color: #ff8fa8;
+}
+
+.btn-add--danger:hover {
+  border-color: rgba(255, 107, 138, 0.55);
+  background: rgba(255, 107, 138, 0.1);
 }
 
 .badge-list {
@@ -403,6 +419,11 @@
   transform: translateY(-2px);
   border-color: var(--brand);
   background: var(--brand-soft);
+}
+
+.inventory-pick--remove:hover {
+  border-color: rgba(255, 107, 138, 0.55);
+  background: rgba(255, 107, 138, 0.12);
 }
 
 .inventory-pick:active {

@@ -641,6 +641,67 @@
   }
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* Main — quest TODO */
+.quest-todo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.quest-todo__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quest-todo__item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  flex-shrink: 0;
+}
+
+.quest-todo__item--cook {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  cursor: default;
+  border-color: rgba(49, 130, 246, 0.35);
+  background: var(--brand-soft);
+}
+
+.quest-todo__go {
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.quest-todo__empty {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 8px 0;
+}
+
+.quest-todo-lock {
+  padding: 12px 0 8px;
+  text-align: center;
+}
+
+.quest-todo-lock .btn {
+  margin-top: 10px;
+}
+
 @media (max-width: 900px) {
   .hero,
   .grid-3,

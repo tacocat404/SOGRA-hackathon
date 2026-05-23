@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>계란찜 퀘스트 — CookQuest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="css/egg-steam.css" />
+</head>
+<body>
+  <div class="quest-wrap">
+    <header class="quest-nav">
+      <div class="quest-logo">
+        <span class="quest-logo-badge" aria-hidden="true">🥚</span>
+        <span>계란찜 퀘스트</span>
+      </div>
+      <a href="../../mainpage/mainpage.html">← 메인</a>
+    </header>
+
+    <!-- 인트로 -->
+    <section id="s0" class="screen">
+      <span class="tier-badge">🥈 실버 티어 레시피</span>
+      <h1>전자레인지 계란찜</h1>
+      <p class="info-text">CookQuest 미션 — 재료 계량부터 설거지까지 한 번에 완료하세요.</p>
+
+      <div class="panel info-card">
+        <h3>레시피 스펙</h3>
+        <div class="info-grid">
+          <div><strong>난이도</strong><br />실버</div>
+          <div><strong>소요</strong><br />약 5분</div>
+          <div><strong>도구</strong><br />전자레인지</div>
+          <div><strong>보너스</strong><br />설거지 스트릭</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-main btn-block" id="btn-start">조리 시작</button>
+    </section>
+
+    <!-- 조리 -->
+    <section id="s-cook" class="screen hidden">
+      <div id="npc-panel" class="npc-box">
+        <div id="npc-face" class="npc-avatar" aria-hidden="true">🧑‍🍳</div>
+        <div>
+          <div class="npc-name" id="npc-name">요리 코치</div>
+          <div class="npc-text" id="npc-text">부드러운 계란찜을 위해 재료를 정확히 계량해 주세요.</div>
+        </div>
+      </div>
+
+      <h2 id="cook-title">STEP 1</h2>
+      <p id="cook-desc" class="info-text">준비 중…</p>
+
+      <div id="checklist-zone" class="panel checklist-container">
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 계란 3알 준비
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 물 150ml 계량
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 소금·참기름 넣기
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-check /> 대파 손질
+        </label>
+      </div>
+
+      <div id="stage-zone" class="stage hidden" aria-label="조리 애니메이션">
+        <div id="mw-tint" class="mw-wave-tint"></div>
+
+        <div id="steam-engine" class="steam-container">
+          <div class="steam-particle" style="left:10px;width:35px;height:35px;animation-delay:0s"></div>
+          <div class="steam-particle" style="left:45px;width:45px;height:45px;animation-delay:0.4s"></div>
+          <div class="steam-particle" style="left:80px;width:30px;height:30px;animation-delay:0.8s"></div>
+        </div>
+
+        <div id="bowl-shaker" class="bowl-container">
+          <div id="bowl-anim" class="bowl-anim">
+            <div class="glass-bowl">
+              <div id="egg-liquid" class="egg-liquid"></div>
+              <div id="garnish-layer" class="garnish-layer">
+                <div class="green-onion" style="left:50px;top:60px"></div>
+                <div class="green-onion" style="left:120px;top:80px"></div>
+                <div class="sesame" style="left:90px;top:50px"></div>
+              </div>
+              <div id="wrap-film" class="wrap-film">
+                WRAP
+                <div class="wrap-hole hidden" style="left:40px;top:60px"></div>
+                <div class="wrap-hole hidden" style="left:130px;top:40px"></div>
+                <div class="wrap-hole hidden" style="left:80px;top:140px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="spoon-tool" class="spoon-tool"></div>
+      </div>
+
+      <div id="timer-ui" class="timer-block hidden">
+        <div class="bar-wrap"><div id="timer-bar" class="bar-fill"></div></div>
+        <div id="timer-text" class="timer-text">남은 시간: --</div>
+      </div>
+
+      <div id="cook-log" class="cook-log" role="status" aria-live="polite"></div>
+
+      <div class="quest-actions">
+        <button type="button" class="btn btn-main btn-block" id="btn-next">다음 단계</button>
+        <button type="button" class="btn btn-accent btn-block hidden" id="btn-eat">식사하기</button>
+      </div>
+    </section>
+
+    <!-- 뒷정리 -->
+    <section id="s-clean" class="screen hidden">
+      <div id="clean-npc-panel" class="npc-box">
+        <div id="clean-npc-face" class="npc-avatar" aria-hidden="true">🙂</div>
+        <div>
+          <div class="npc-name" style="color:#9ec5ff">설거지 스트릭</div>
+          <div class="npc-text" id="clean-npc-text">식사 후 싱크대 정리를 잊지 마세요!</div>
+        </div>
+      </div>
+
+      <h2>뒷정리 퀘스트</h2>
+      <p class="info-text text-warn">오래 미루면 패널티가 적용됩니다.</p>
+
+      <div class="panel checklist-container is-visible">
+        <label class="checklist-item">
+          <input type="checkbox" id="c-dish" /> 용기·숟가락 세척
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" id="c-power" /> 전자레인지 주변 정리
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" id="c-waste" /> 랩·음식물 쓰레기 처리
+        </label>
+      </div>
+
+      <h3 id="clean-timer-indicator">패널티까지: 8초</h3>
+
+      <button type="button" class="btn btn-main btn-block" id="btn-finish-clean" disabled>
+        결과 보기
+      </button>
+    </section>
+
+    <!-- 결과 -->
+    <section id="s-result" class="screen hidden">
+      <h2>퀘스트 완료</h2>
+      <p class="info-text">조리와 뒷정리를 마쳤습니다. XP가 적립됐어요.</p>
+
+      <div class="panel economy-receipt">
+        <h3 style="text-align:center;margin-top:0">자취 가계 영수증</h3>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row">
+          <span>직접 요리</span>
+          <span style="color:#9ec5ff">1,200원</span>
+        </div>
+        <div class="receipt-row">
+          <span>배달 주문</span>
+          <span class="text-warn">18,000원</span>
+        </div>
+        <p class="receipt-note">*최소주문·배달팁 포함</p>
+        <div class="receipt-divider"></div>
+        <div class="saving-highlight">배달 대비 +16,800원 절약</div>
+      </div>
+
+      <div class="panel xp-card">
+        <div id="lvl-badge" class="lvl-badge">🥇 골드 티어</div>
+        <div class="xp-track"><div id="xp-fill-node" class="xp-fill"></div></div>
+        <div id="xp-string" class="xp-string">1,280 XP</div>
+      </div>
+
+      <div class="quest-actions">
+        <button type="button" class="btn btn-main btn-block" id="btn-restart">다시 도전</button>
+        <a class="btn btn-ghost btn-block" href="../../mainpage/mainpage.html" style="display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm)">메인으로</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 토스트 (alert 대체) -->
+  <div id="quest-toast" class="toast-overlay" aria-hidden="true" role="dialog">
+    <div class="toast-panel">
+      <p id="toast-message"></p>
+      <button type="button" class="btn btn-main btn-block" id="toast-ok">확인</button>
+    </div>
+  </div>
+
+  <script src="js/egg-steam.js"></script>
+</body>
+</html>

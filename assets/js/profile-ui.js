@@ -15,7 +15,11 @@ export function renderProfile() {
   setText("profileName", `${profile.displayName || userId}님`);
   setText("profileId", `@${userId}`);
   setText("rankTitle", `${rank.icon} ${rank.title}`);
-  setText("rankTier", `Tier ${rank.tier}`);
+  const tierEl = document.getElementById("rankTier");
+  if (tierEl) {
+    tierEl.textContent = `${rank.title} 티어`;
+    tierEl.className = `rank-card__tier rank-card__tier--${rank.tierClass || "stone"}`;
+  }
   setText("xpValue", `${profile.xp.toLocaleString()} XP`);
   setText("xpDetail", next
     ? `다음 랭크까지 ${progress.needXp.toLocaleString()} XP`

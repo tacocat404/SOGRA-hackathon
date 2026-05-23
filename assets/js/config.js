@@ -36,13 +36,16 @@ export function resolveRoute(currentPage, target) {
   return ROUTES[currentPage]?.[target] ?? ROUTES.main[target];
 }
 
-/** XP 구간별 요리 랭크 */
+/** XP 티어 8단계 */
 export const COOKING_RANKS = [
-  { minXp: 0, title: "주방 새싹", icon: "🌱", tier: 1 },
-  { minXp: 300, title: "라면 견습", icon: "🍜", tier: 2 },
-  { minXp: 800, title: "자취 요리사", icon: "🍳", tier: 3 },
-  { minXp: 1500, title: "미션 헌터", icon: "⚔️", tier: 4 },
-  { minXp: 3000, title: "키친 마스터", icon: "👑", tier: 5 },
+  { minXp: 0, title: "돌멩이", icon: "🪨", tier: 1, tierClass: "stone" },
+  { minXp: 300, title: "브론즈", icon: "🥉", tier: 2, tierClass: "bronze" },
+  { minXp: 600, title: "실버", icon: "🥈", tier: 3, tierClass: "silver" },
+  { minXp: 1000, title: "골드", icon: "🥇", tier: 4, tierClass: "gold" },
+  { minXp: 1400, title: "플레티넘", icon: "💠", tier: 5, tierClass: "platinum" },
+  { minXp: 1900, title: "다이야", icon: "💎", tier: 6, tierClass: "diamond" },
+  { minXp: 2600, title: "루비", icon: "♦️", tier: 7, tierClass: "ruby" },
+  { minXp: 3500, title: "마스터", icon: "👑", tier: 8, tierClass: "master" },
 ];
 
 /** 유저별 프로필 데모 데이터 — API 연동 시 fetch로 교체 */
@@ -50,13 +53,7 @@ export const USER_PROFILES = {
   spacecat: {
     displayName: "spacecat",
     xp: 1280,
-    recipes: [
-      { name: "파스타", tag: "입문", emoji: "🍝" },
-      { name: "간장 계란볶음밥", tag: "초급", emoji: "🍳" },
-      { name: "계란찜", tag: "입문", emoji: "🥚" },
-      { name: "된장찌개", tag: "중급", emoji: "🍲" },
-    ],
-      ingredients: [
+    ingredients: [
       { name: "양파", icon: "🧅" },
       { name: "계란", icon: "🥚" },
       { name: "대파", icon: "🌿" },

@@ -26,24 +26,22 @@
     },
   };
 
+  /** XP 티어 8단계 */
   var COOKING_RANKS = [
-    { minXp: 0, title: "주방 새싹", icon: "🌱", tier: 1 },
-    { minXp: 300, title: "라면 견습", icon: "🍜", tier: 2 },
-    { minXp: 800, title: "자취 요리사", icon: "🍳", tier: 3 },
-    { minXp: 1500, title: "미션 헌터", icon: "⚔️", tier: 4 },
-    { minXp: 3000, title: "키친 마스터", icon: "👑", tier: 5 },
+    { minXp: 0, title: "돌멩이", icon: "🪨", tier: 1, tierClass: "stone" },
+    { minXp: 300, title: "브론즈", icon: "🥉", tier: 2, tierClass: "bronze" },
+    { minXp: 600, title: "실버", icon: "🥈", tier: 3, tierClass: "silver" },
+    { minXp: 1000, title: "골드", icon: "🥇", tier: 4, tierClass: "gold" },
+    { minXp: 1400, title: "플레티넘", icon: "💠", tier: 5, tierClass: "platinum" },
+    { minXp: 1900, title: "다이야", icon: "💎", tier: 6, tierClass: "diamond" },
+    { minXp: 2600, title: "루비", icon: "♦️", tier: 7, tierClass: "ruby" },
+    { minXp: 3500, title: "마스터", icon: "👑", tier: 8, tierClass: "master" },
   ];
 
   var USER_PROFILES = {
     spacecat: {
       displayName: "spacecat",
       xp: 1280,
-      recipes: [
-        { name: "파스타", tag: "입문", emoji: "🍝" },
-        { name: "간장 계란볶음밥", tag: "초급", emoji: "🍳" },
-        { name: "계란찜", tag: "입문", emoji: "🥚" },
-        { name: "된장찌개", tag: "중급", emoji: "🍲" },
-      ],
       ingredients: [
         { name: "양파", icon: "🧅" },
         { name: "계란", icon: "🥚" },
@@ -66,11 +64,64 @@
   };
 
   /** 레시피별 필요 재료 — 보유 재료와 비교 */
+  /** 레시피 — tierClass: 해금에 필요한 최소 티어 */
   var RECIPE_CATALOG = [
-    { name: "파스타", tag: "입문", emoji: "🍝", ingredients: ["파스타면", "양파"] },
-    { name: "간장 계란볶음밥", tag: "초급", emoji: "🍳", ingredients: ["밥", "계란", "간장", "대파"] },
-    { name: "계란찜", tag: "입문", emoji: "🥚", ingredients: ["계란"] },
-    { name: "된장찌개", tag: "중급", emoji: "🍲", ingredients: ["된장", "양파", "대파", "물"] },
+    {
+      name: "계란후라이",
+      emoji: "🍳",
+      tierClass: "stone",
+      desc: "기름 온도 / 뒤집기 타이밍",
+      ingredients: ["계란", "식용유"],
+    },
+    {
+      name: "파스타",
+      emoji: "🍝",
+      tierClass: "bronze",
+      desc: "면 삶기 / 소스 졸이기",
+      ingredients: ["파스타면", "양파"],
+    },
+    {
+      name: "계란찜",
+      emoji: "🥚",
+      tierClass: "silver",
+      desc: "계량 / 섞기 / 끓이기 타이머",
+      ingredients: ["계란"],
+    },
+    {
+      name: "간장 계란볶음밥",
+      emoji: "🍚",
+      tierClass: "gold",
+      desc: "재료 손질 / 볶기 타이밍",
+      ingredients: ["밥", "계란", "간장", "대파"],
+    },
+    {
+      name: "된장찌개",
+      emoji: "🍲",
+      tierClass: "platinum",
+      desc: "끓이기 / 불 조절",
+      ingredients: ["된장", "양파", "대파", "물"],
+    },
+    {
+      name: "김치볶음밥",
+      emoji: "🍛",
+      tierClass: "diamond",
+      desc: "볶기 / 간 맞추기",
+      ingredients: ["밥", "김치", "계란", "참기름"],
+    },
+    {
+      name: "스테이크",
+      emoji: "🥩",
+      tierClass: "ruby",
+      desc: "굽기 단계 / 휴지",
+      ingredients: ["소고기", "버터", "후추", "마늘"],
+    },
+    {
+      name: "트러플 리조또",
+      emoji: "✨",
+      tierClass: "master",
+      desc: "최종 미션 — 농도·타이밍",
+      ingredients: ["밥", "버터", "치즈", "양파"],
+    },
   ];
 
   /** 추가 가능한 전체 재료 목록 */
@@ -159,6 +210,21 @@
       if (COOKING_RANKS[i].minXp > xp) return COOKING_RANKS[i];
     }
     return null;
+  }
+
+  function getRankByTierClass(tierClass) {
+    for (var i = 0; i < COOKING_RANKS.length; i++) {
+      if (COOKING_RANKS[i].tierClass === tierClass) return COOKING_RANKS[i];
+    }
+    return COOKING_RANKS[0];
+  }
+
+  function isRecipeTierUnlocked(userXp, tierClass) {
+    return getRankByXp(userXp).tier >= getRankByTierClass(tierClass).tier;
+  }
+
+  function getRecipeTierLabel(recipe) {
+    return getRankByTierClass(recipe.tierClass).title;
   }
 
   function getXpProgress(xp) {
@@ -296,7 +362,6 @@
     return {
       displayName: base.displayName,
       xp: base.xp,
-      recipes: base.recipes,
       ingredients: mergeInventoryItems(base.ingredients, extras.ingredients),
       tools: mergeInventoryItems(base.tools, extras.tools),
     };
@@ -331,11 +396,16 @@
     setText("profileName", (profile.displayName || userId) + "님");
     setText("profileId", "@" + userId);
     setText("rankTitle", rank.icon + " " + rank.title);
-    setText("rankTier", "Tier " + rank.tier);
+
+    var tierEl = document.getElementById("rankTier");
+    if (tierEl) {
+      tierEl.textContent = rank.title + " 티어";
+      tierEl.className = "rank-card__tier rank-card__tier--" + (rank.tierClass || "stone");
+    }
     setText("xpValue", profile.xp.toLocaleString() + " XP");
     setText(
       "xpDetail",
-      next ? "다음 랭크까지 " + progress.needXp.toLocaleString() + " XP" : "최고 랭크 달성!"
+      next ? "다음 티어까지 " + progress.needXp.toLocaleString() + " XP" : "최고 티어 달성!"
     );
 
     var bar = document.getElementById("xpBar");
@@ -344,11 +414,15 @@
     var recipeList = document.getElementById("recipeList");
     if (recipeList) {
       recipeList.innerHTML = "";
-      profile.recipes.forEach(function (item) {
-        var tagClass = item.tag === "입문" ? "easy" : item.tag === "초급" ? "mid" : "hard";
+      RECIPE_CATALOG.filter(function (recipe) {
+        return isRecipeTierUnlocked(profile.xp, recipe.tierClass);
+      }).forEach(function (recipe) {
+        var tierRank = getRankByTierClass(recipe.tierClass);
         var el = document.createElement("span");
-        el.className = "badge badge--recipe badge--" + tagClass;
-        el.innerHTML = item.emoji + " " + item.name + " <small>" + item.tag + "</small>";
+        el.className =
+          "badge badge--recipe rank-card__tier--" + (recipe.tierClass || "stone");
+        el.innerHTML =
+          recipe.emoji + " " + recipe.name + " <small>" + tierRank.title + "</small>";
         recipeList.appendChild(el);
       });
     }
@@ -434,24 +508,29 @@
     });
   }
 
-  function analyzeRecipes(ownedNames) {
+  function analyzeRecipes(ownedNames, userXp) {
     var owned = {};
     ownedNames.forEach(function (name) {
       owned[name] = true;
     });
+    var xp = typeof userXp === "number" ? userXp : 0;
 
     return RECIPE_CATALOG.map(function (recipe) {
       var missing = recipe.ingredients.filter(function (ing) {
         return !owned[ing];
       });
+      var tierUnlocked = isRecipeTierUnlocked(xp, recipe.tierClass);
       return {
         recipe: recipe,
-        canCook: missing.length === 0,
+        tierUnlocked: tierUnlocked,
+        tierRequired: getRankByTierClass(recipe.tierClass),
+        canCook: tierUnlocked && missing.length === 0,
         missing: missing,
       };
     }).sort(function (a, b) {
-      if (a.canCook === b.canCook) return 0;
-      return a.canCook ? -1 : 1;
+      if (a.tierUnlocked !== b.tierUnlocked) return a.tierUnlocked ? -1 : 1;
+      if (a.canCook !== b.canCook) return a.canCook ? -1 : 1;
+      return a.tierRequired.tier - b.tierRequired.tier;
     });
   }
 
@@ -459,8 +538,10 @@
     var list = document.getElementById("recipeModalList");
     if (!list) return;
 
+    var profile = getUserProfile();
+    var userXp = profile ? profile.xp : 0;
     var owned = getOwnedIngredientNames();
-    var results = analyzeRecipes(owned);
+    var results = analyzeRecipes(owned, userXp);
 
     list.innerHTML = "";
 
@@ -471,16 +552,29 @@
 
     results.forEach(function (item) {
       var card = document.createElement("article");
-      card.className = "recipe-pick" + (item.canCook ? " recipe-pick--ready" : "");
+      var ready = item.canCook;
+      var locked = !item.tierUnlocked;
+      card.className =
+        "recipe-pick" +
+        (ready ? " recipe-pick--ready" : "") +
+        (locked ? " recipe-pick--locked" : "");
 
       var head = document.createElement("div");
       head.className = "recipe-pick__head";
       head.innerHTML =
         '<span class="recipe-pick__title">' + item.recipe.emoji + " " + item.recipe.name + "</span>" +
-        '<span class="tag">' + item.recipe.tag + "</span>";
+        '<span class="tag tag--tier rank-card__tier--' + item.recipe.tierClass + '">' +
+        item.tierRequired.icon + " " + item.tierRequired.title +
+        "</span>";
       card.appendChild(head);
 
-      if (!item.canCook && item.missing.length > 0) {
+      if (locked) {
+        var tierLock = document.createElement("div");
+        tierLock.className = "recipe-pick__tier-lock";
+        tierLock.textContent =
+          "🔒 " + item.tierRequired.title + " 티어 이상 필요 (현재 " + getRankByXp(userXp).title + ")";
+        card.appendChild(tierLock);
+      } else if (!ready && item.missing.length > 0) {
         var missWrap = document.createElement("div");
         missWrap.className = "recipe-pick__missing";
         missWrap.innerHTML = "<span class=\"recipe-pick__missing-label\">부족한 재료</span>";
@@ -495,6 +589,25 @@
       }
 
       list.appendChild(card);
+    });
+  }
+
+  function renderMainRecipeList() {
+    var container = document.getElementById("mainRecipeList");
+    if (!container) return;
+
+    container.innerHTML = "";
+    RECIPE_CATALOG.forEach(function (recipe) {
+      var tierRank = getRankByTierClass(recipe.tierClass);
+      var article = document.createElement("article");
+      article.className = "recipe";
+      article.innerHTML =
+        '<span class="tag tag--tier rank-card__tier--' + recipe.tierClass + '">' +
+        tierRank.icon + " " + tierRank.title +
+        "</span>" +
+        "<h4>" + recipe.emoji + " " + recipe.name + "</h4>" +
+        '<p class="muted">' + (recipe.desc || "") + "</p>";
+      container.appendChild(article);
     });
   }
 
@@ -545,6 +658,7 @@
     initNav("main");
     initStreakSection("main");
     initRecipeModal("main");
+    renderMainRecipeList();
   }
 
   var inventoryPickerType = null;

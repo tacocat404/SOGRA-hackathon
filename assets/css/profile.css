@@ -50,10 +50,56 @@
 .rank-card__tier {
   font-size: 12px;
   font-weight: 700;
-  color: var(--brand);
-  background: var(--brand-soft);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-full);
+  border: 1px solid var(--line-strong);
+}
+
+.rank-card__tier--stone {
+  color: #9aa3b2;
+  background: rgba(154, 163, 178, 0.12);
+}
+
+.rank-card__tier--bronze {
+  color: #cd9b6a;
+  background: rgba(205, 155, 106, 0.15);
+  border-color: rgba(205, 155, 106, 0.35);
+}
+
+.rank-card__tier--silver {
+  color: #d1d5db;
+  background: rgba(209, 213, 219, 0.12);
+  border-color: rgba(209, 213, 219, 0.35);
+}
+
+.rank-card__tier--gold {
+  color: #f0c14b;
+  background: rgba(240, 193, 75, 0.15);
+  border-color: rgba(240, 193, 75, 0.4);
+}
+
+.rank-card__tier--platinum {
+  color: #7ee8d8;
+  background: rgba(126, 232, 216, 0.12);
+  border-color: rgba(126, 232, 216, 0.35);
+}
+
+.rank-card__tier--diamond {
+  color: #7ec8ff;
+  background: rgba(126, 200, 255, 0.12);
+  border-color: rgba(126, 200, 255, 0.4);
+}
+
+.rank-card__tier--ruby {
+  color: #ff6b8a;
+  background: rgba(255, 107, 138, 0.12);
+  border-color: rgba(255, 107, 138, 0.4);
+}
+
+.rank-card__tier--master {
+  color: #b794f6;
+  background: rgba(183, 148, 246, 0.15);
+  border-color: rgba(183, 148, 246, 0.4);
 }
 
 .xp-section {
@@ -173,6 +219,18 @@
 .badge--hard {
   border-color: rgba(255, 176, 32, 0.35);
   background: rgba(255, 176, 32, 0.1);
+}
+
+.badge.badge--recipe.rank-card__tier--stone,
+.badge.badge--recipe.rank-card__tier--bronze,
+.badge.badge--recipe.rank-card__tier--silver,
+.badge.badge--recipe.rank-card__tier--gold,
+.badge.badge--recipe.rank-card__tier--platinum,
+.badge.badge--recipe.rank-card__tier--diamond,
+.badge.badge--recipe.rank-card__tier--ruby,
+.badge.badge--recipe.rank-card__tier--master {
+  border-width: 1px;
+  border-style: solid;
 }
 
 .ability-grid {

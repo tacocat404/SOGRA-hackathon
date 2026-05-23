@@ -630,6 +630,16 @@
         }
       }
 
+      // 조건 충족 시 클릭하면 요리 페이지로 이동
+      if (ready) {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", function () {
+          closeRecipeModal();
+          var recipePath = "../recipes/" + item.recipe.name + "/" + item.recipe.name + ".html";
+          window.location.href = recipePath;
+        });
+      }
+
       list.appendChild(card);
     });
   }

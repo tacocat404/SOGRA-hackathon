@@ -56,13 +56,14 @@ export const USER_PROFILES = {
       { name: "계란찜", tag: "입문", emoji: "🥚" },
       { name: "된장찌개", tag: "중급", emoji: "🍲" },
     ],
-    ingredients: [
+      ingredients: [
       { name: "양파", icon: "🧅" },
       { name: "계란", icon: "🥚" },
       { name: "대파", icon: "🌿" },
       { name: "간장", icon: "🫙" },
       { name: "파스타면", icon: "🍝" },
       { name: "된장", icon: "🫘" },
+      { name: "밥", icon: "🍚" },
     ],
     tools: [
       { name: "프라이팬", icon: "🍳" },
@@ -70,6 +71,8 @@ export const USER_PROFILES = {
       { name: "전자레인지", icon: "📻" },
       { name: "도마", icon: "🔪" },
       { name: "계량컵", icon: "🥛" },
+      { name: "젓가락", icon: "🥢" },
+      { name: "숟가락", icon: "🥄" },
     ],
   },
 };

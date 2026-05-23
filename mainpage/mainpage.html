@@ -38,7 +38,7 @@
           <span class="chip">🧹 설거지 스트릭</span>
         </div>
         <div class="hero-cta">
-          <button type="button" class="btn btn-main">요리 시작하기</button>
+          <button type="button" class="btn btn-main" id="startCookBtn">요리 시작하기</button>
           <button type="button" class="btn btn-ghost">데모 보기</button>
         </div>
       </article>
@@ -156,6 +156,20 @@
       </div>
       <button type="button" class="btn btn-main">메인 퀘스트 시작</button>
     </section>
+  </div>
+
+  <div class="modal" id="recipeModal" aria-hidden="true" role="dialog" aria-labelledby="recipeModalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <header class="modal__header">
+        <div>
+          <h2 id="recipeModalTitle">지금 만들 수 있는 요리</h2>
+          <p class="modal__sub">보유 재료를 바탕으로 추천해요</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="닫기">✕</button>
+      </header>
+      <div class="recipe-modal__list" id="recipeModalList"></div>
+    </div>
   </div>
 
   <script src="../assets/js/cookquest.js"></script>

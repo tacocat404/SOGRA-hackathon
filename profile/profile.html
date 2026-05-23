@@ -52,14 +52,24 @@
       </section>
 
       <section class="profile-section" aria-labelledby="ingredient-heading">
-        <h2 id="ingredient-heading">보유 재료</h2>
-        <p class="section-desc">요리에 쓸 수 있는 재료 능력</p>
+        <div class="section-head">
+          <div>
+            <h2 id="ingredient-heading">보유 재료</h2>
+            <p class="section-desc">요리에 쓸 수 있는 재료 능력</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-add" id="addIngredientBtn">+ 추가</button>
+        </div>
         <div class="ability-grid" id="ingredientList"></div>
       </section>
 
       <section class="profile-section" aria-labelledby="tool-heading">
-        <h2 id="tool-heading">보유 도구</h2>
-        <p class="section-desc">주방에서 사용 가능한 도구 능력</p>
+        <div class="section-head">
+          <div>
+            <h2 id="tool-heading">보유 도구</h2>
+            <p class="section-desc">주방에서 사용 가능한 도구 능력</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-add" id="addToolBtn">+ 추가</button>
+        </div>
         <div class="ability-grid" id="toolList"></div>
       </section>
 
@@ -68,6 +78,20 @@
         <button type="button" class="btn btn-ghost btn-block" id="logoutBtn">로그아웃</button>
       </div>
     </main>
+  </div>
+
+  <div class="modal" id="inventoryModal" aria-hidden="true" role="dialog" aria-labelledby="inventoryModalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--wide">
+      <header class="modal__header">
+        <div>
+          <h2 id="inventoryModalTitle">재료 추가</h2>
+          <p class="modal__sub" id="inventoryModalSub">추가할 항목을 선택하세요</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="닫기">✕</button>
+      </header>
+      <div class="inventory-picker__list" id="inventoryPickerList"></div>
+    </div>
   </div>
 
   <script src="../assets/js/cookquest.js"></script>

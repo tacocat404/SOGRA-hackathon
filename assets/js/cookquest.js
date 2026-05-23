@@ -51,6 +51,7 @@
         { name: "간장", icon: "🫙" },
         { name: "파스타면", icon: "🍝" },
         { name: "된장", icon: "🫘" },
+        { name: "밥", icon: "🍚" },
       ],
       tools: [
         { name: "프라이팬", icon: "🍳" },
@@ -58,9 +59,56 @@
         { name: "전자레인지", icon: "📻" },
         { name: "도마", icon: "🔪" },
         { name: "계량컵", icon: "🥛" },
+        { name: "젓가락", icon: "🥢" },
+        { name: "숟가락", icon: "🥄" },
       ],
     },
   };
+
+  /** 레시피별 필요 재료 — 보유 재료와 비교 */
+  var RECIPE_CATALOG = [
+    { name: "파스타", tag: "입문", emoji: "🍝", ingredients: ["파스타면", "양파"] },
+    { name: "간장 계란볶음밥", tag: "초급", emoji: "🍳", ingredients: ["밥", "계란", "간장", "대파"] },
+    { name: "계란찜", tag: "입문", emoji: "🥚", ingredients: ["계란"] },
+    { name: "된장찌개", tag: "중급", emoji: "🍲", ingredients: ["된장", "양파", "대파", "물"] },
+  ];
+
+  /** 추가 가능한 전체 재료 목록 */
+  var INGREDIENT_CATALOG = [
+    { name: "양파", icon: "🧅" }, { name: "계란", icon: "🥚" }, { name: "대파", icon: "🌿" },
+    { name: "간장", icon: "🫙" }, { name: "파스타면", icon: "🍝" }, { name: "된장", icon: "🫘" },
+    { name: "밥", icon: "🍚" }, { name: "물", icon: "💧" }, { name: "마늘", icon: "🧄" },
+    { name: "감자", icon: "🥔" }, { name: "당근", icon: "🥕" }, { name: "김치", icon: "🥬" },
+    { name: "두부", icon: "🧈" }, { name: "돼지고기", icon: "🥩" }, { name: "닭고기", icon: "🍗" },
+    { name: "소고기", icon: "🥩" }, { name: "우유", icon: "🥛" }, { name: "버터", icon: "🧈" },
+    { name: "식용유", icon: "🫗" }, { name: "소금", icon: "🧂" }, { name: "설탕", icon: "🍬" },
+    { name: "후추", icon: "🌶️" }, { name: "고춧가루", icon: "🌶️" }, { name: "참기름", icon: "✨" },
+    { name: "식초", icon: "🍶" }, { name: "라면", icon: "🍜" }, { name: "김", icon: "🍙" },
+    { name: "콩나물", icon: "🌱" }, { name: "버섯", icon: "🍄" }, { name: "토마토소스", icon: "🍅" },
+    { name: "치즈", icon: "🧀" }, { name: "베이컨", icon: "🥓" }, { name: "새우", icon: "🦐" },
+    { name: "참치캔", icon: "🐟" }, { name: "청양고추", icon: "🌶️" }, { name: "피망", icon: "🫑" },
+    { name: "브로콜리", icon: "🥦" }, { name: "애호박", icon: "🥒" }, { name: "다시마", icon: "🌿" },
+    { name: "멸치", icon: "🐟" }, { name: "굴소스", icon: "🦪" }, { name: "올리브오일", icon: "🫒" },
+    { name: "빵", icon: "🍞" }, { name: "떡", icon: "🍡" }, { name: "순두부", icon: "🧈" },
+    { name: "미역", icon: "🌊" }, { name: "깻잎", icon: "🌿" }, { name: "상추", icon: "🥬" },
+    { name: "양배추", icon: "🥬" }, { name: "시래기", icon: "🌿" }, { name: "냉동만두", icon: "🥟" },
+    { name: "스팸", icon: "🥫" }, { name: "옥수수콘", icon: "🌽" }, { name: "파프리카", icon: "🫑" },
+  ];
+
+  /** 추가 가능한 전체 도구 목록 */
+  var TOOL_CATALOG = [
+    { name: "프라이팬", icon: "🍳" }, { name: "냄비", icon: "🫕" }, { name: "전자레인지", icon: "📻" },
+    { name: "도마", icon: "🔪" }, { name: "계량컵", icon: "🥛" }, { name: "젓가락", icon: "🥢" },
+    { name: "숟가락", icon: "🥄" }, { name: "칼", icon: "🔪" }, { name: "가위", icon: "✂️" },
+    { name: "뒤집개", icon: "🥄" }, { name: "국자", icon: "🥄" }, { name: "휘핑기", icon: "🥄" },
+    { name: "믹싱볼", icon: "🥣" }, { name: "찜기", icon: "🫕" }, { name: "에어프라이어", icon: "🍟" },
+    { name: "밥솥", icon: "🍚" }, { name: "토스터", icon: "🍞" }, { name: "오븐", icon: "🔥" },
+    { name: "전기포트", icon: "☕" }, { name: "채칼", icon: "🔪" }, { name: "강판", icon: "🧀" },
+    { name: "계량스푼", icon: "🥄" }, { name: "키친타월", icon: "🧻" }, { name: "랩", icon: "📦" },
+    { name: "지퍼백", icon: "🛍️" }, { name: "압력솥", icon: "🫕" }, { name: "블렌더", icon: "🥤" },
+    { name: "핸드믹서", icon: "🌀" }, { name: "냄비받침", icon: "⭕" }, { name: "집게", icon: "🥢" },
+    { name: "거품기", icon: "🥄" }, { name: "스텐볼", icon: "🥣" },
+  ];
 
   var DISH_STREAK_DEMO = {
     "2026-05-01": true, "2026-05-02": true, "2026-05-03": false, "2026-05-04": true,
@@ -206,9 +254,74 @@
     if (el) el.textContent = text;
   }
 
+  function inventoryStorageKey(userId) {
+    return "cookquest_inventory_" + userId;
+  }
+
+  function loadInventoryExtras(userId) {
+    try {
+      var raw = localStorage.getItem(inventoryStorageKey(userId));
+      if (!raw) return { ingredients: [], tools: [] };
+      var data = JSON.parse(raw);
+      return {
+        ingredients: Array.isArray(data.ingredients) ? data.ingredients : [],
+        tools: Array.isArray(data.tools) ? data.tools : [],
+      };
+    } catch (e) {
+      return { ingredients: [], tools: [] };
+    }
+  }
+
+  function saveInventoryExtras(userId, extras) {
+    localStorage.setItem(inventoryStorageKey(userId), JSON.stringify(extras));
+  }
+
+  function mergeInventoryItems(baseList, extraList) {
+    var seen = {};
+    var merged = [];
+    (baseList || []).concat(extraList || []).forEach(function (item) {
+      if (!item || !item.name || seen[item.name]) return;
+      seen[item.name] = true;
+      merged.push({ name: item.name, icon: item.icon || "📦" });
+    });
+    return merged;
+  }
+
+  function getUserProfile() {
+    var userId = getUser();
+    var base = USER_PROFILES[userId];
+    if (!base) return null;
+
+    var extras = loadInventoryExtras(userId);
+    return {
+      displayName: base.displayName,
+      xp: base.xp,
+      recipes: base.recipes,
+      ingredients: mergeInventoryItems(base.ingredients, extras.ingredients),
+      tools: mergeInventoryItems(base.tools, extras.tools),
+    };
+  }
+
+  function addInventoryItem(type, item) {
+    var userId = getUser();
+    if (!userId || !item) return false;
+
+    var profile = getUserProfile();
+    var list = type === "ingredients" ? profile.ingredients : profile.tools;
+    var exists = list.some(function (i) {
+      return i.name === item.name;
+    });
+    if (exists) return false;
+
+    var extras = loadInventoryExtras(userId);
+    extras[type].push({ name: item.name, icon: item.icon });
+    saveInventoryExtras(userId, extras);
+    return true;
+  }
+
   function renderProfile() {
     var userId = getUser();
-    var profile = USER_PROFILES[userId];
+    var profile = getUserProfile();
     if (!profile) return;
 
     var rank = getRankByXp(profile.xp);
@@ -313,9 +426,228 @@
     }
   }
 
+  function getOwnedIngredientNames() {
+    var profile = getUserProfile();
+    if (!profile || !profile.ingredients) return [];
+    return profile.ingredients.map(function (item) {
+      return item.name;
+    });
+  }
+
+  function analyzeRecipes(ownedNames) {
+    var owned = {};
+    ownedNames.forEach(function (name) {
+      owned[name] = true;
+    });
+
+    return RECIPE_CATALOG.map(function (recipe) {
+      var missing = recipe.ingredients.filter(function (ing) {
+        return !owned[ing];
+      });
+      return {
+        recipe: recipe,
+        canCook: missing.length === 0,
+        missing: missing,
+      };
+    }).sort(function (a, b) {
+      if (a.canCook === b.canCook) return 0;
+      return a.canCook ? -1 : 1;
+    });
+  }
+
+  function renderRecipeModalList() {
+    var list = document.getElementById("recipeModalList");
+    if (!list) return;
+
+    var owned = getOwnedIngredientNames();
+    var results = analyzeRecipes(owned);
+
+    list.innerHTML = "";
+
+    if (results.length === 0) {
+      list.innerHTML = '<p class="recipe-modal__empty">등록된 레시피가 없습니다.</p>';
+      return;
+    }
+
+    results.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "recipe-pick" + (item.canCook ? " recipe-pick--ready" : "");
+
+      var head = document.createElement("div");
+      head.className = "recipe-pick__head";
+      head.innerHTML =
+        '<span class="recipe-pick__title">' + item.recipe.emoji + " " + item.recipe.name + "</span>" +
+        '<span class="tag">' + item.recipe.tag + "</span>";
+      card.appendChild(head);
+
+      if (!item.canCook && item.missing.length > 0) {
+        var missWrap = document.createElement("div");
+        missWrap.className = "recipe-pick__missing";
+        missWrap.innerHTML = "<span class=\"recipe-pick__missing-label\">부족한 재료</span>";
+        var ul = document.createElement("ul");
+        item.missing.forEach(function (name) {
+          var li = document.createElement("li");
+          li.textContent = name;
+          ul.appendChild(li);
+        });
+        missWrap.appendChild(ul);
+        card.appendChild(missWrap);
+      }
+
+      list.appendChild(card);
+    });
+  }
+
+  function openRecipeModal() {
+    var modal = document.getElementById("recipeModal");
+    if (!modal) return;
+    renderRecipeModalList();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRecipeModal() {
+    var modal = document.getElementById("recipeModal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function initRecipeModal(page) {
+    var startBtn = document.getElementById("startCookBtn");
+    var modal = document.getElementById("recipeModal");
+    if (!startBtn || !modal) return;
+
+    startBtn.addEventListener("click", function () {
+      if (!isLoggedIn()) {
+        if (confirm("로그인이 필요합니다. 로그인 페이지로 이동할까요?")) {
+          window.location.href = route(page, "login");
+        }
+        return;
+      }
+      openRecipeModal();
+    });
+
+    modal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+      el.addEventListener("click", closeRecipeModal);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeRecipeModal();
+      }
+    });
+  }
+
   function initMainPage() {
     initNav("main");
     initStreakSection("main");
+    initRecipeModal("main");
+  }
+
+  var inventoryPickerType = null;
+
+  function getCatalog(type) {
+    return type === "ingredients" ? INGREDIENT_CATALOG : TOOL_CATALOG;
+  }
+
+  function renderInventoryPicker() {
+    var list = document.getElementById("inventoryPickerList");
+    var title = document.getElementById("inventoryModalTitle");
+    var sub = document.getElementById("inventoryModalSub");
+    if (!list || !inventoryPickerType) return;
+
+    var profile = getUserProfile();
+    var owned = inventoryPickerType === "ingredients" ? profile.ingredients : profile.tools;
+    var ownedMap = {};
+    owned.forEach(function (i) {
+      ownedMap[i.name] = true;
+    });
+
+    var catalog = getCatalog(inventoryPickerType);
+    var available = catalog.filter(function (item) {
+      return !ownedMap[item.name];
+    });
+
+    if (title) {
+      title.textContent =
+        inventoryPickerType === "ingredients" ? "재료 추가" : "도구 추가";
+    }
+    if (sub) {
+      sub.textContent = "추가할 항목을 선택하세요";
+    }
+
+    list.innerHTML = "";
+
+    if (available.length === 0) {
+      list.innerHTML =
+        '<p class="inventory-picker__empty">추가할 수 있는 항목이 없습니다.<br/>이미 모두 보유 중이에요.</p>';
+      return;
+    }
+
+    available.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "inventory-pick";
+      btn.innerHTML =
+        '<span class="inventory-pick__icon">' + item.icon + "</span>" +
+        '<span class="inventory-pick__name">' + item.name + "</span>";
+      btn.addEventListener("click", function () {
+        addInventoryItem(inventoryPickerType, item);
+        renderProfile();
+        renderInventoryPicker();
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function openInventoryModal(type) {
+    var modal = document.getElementById("inventoryModal");
+    if (!modal) return;
+    inventoryPickerType = type;
+    renderInventoryPicker();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeInventoryModal() {
+    var modal = document.getElementById("inventoryModal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    inventoryPickerType = null;
+  }
+
+  function initInventoryPicker() {
+    var modal = document.getElementById("inventoryModal");
+    var addIng = document.getElementById("addIngredientBtn");
+    var addTool = document.getElementById("addToolBtn");
+    if (!modal) return;
+
+    if (addIng) {
+      addIng.addEventListener("click", function () {
+        openInventoryModal("ingredients");
+      });
+    }
+    if (addTool) {
+      addTool.addEventListener("click", function () {
+        openInventoryModal("tools");
+      });
+    }
+
+    modal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+      el.addEventListener("click", closeInventoryModal);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeInventoryModal();
+      }
+    });
   }
 
   function initProfilePage() {
@@ -325,6 +657,7 @@
     }
     initNav("profile");
     renderProfile();
+    initInventoryPicker();
 
     var logoutBtn = document.getElementById("logoutBtn");
     if (logoutBtn) {

@@ -352,6 +352,41 @@
   font-size: 15px;
 }
 
+.recipe-req {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 8px 0 0;
+}
+
+.recipe-req__label {
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.recipe-status {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+.recipe-status--ready {
+  color: #3fb950;
+}
+
+.recipe-status--lack {
+  color: var(--danger);
+}
+
+.recipe-status--lock {
+  color: var(--text-tertiary);
+}
+
+.recipe-pick__missing--tools {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
 .quest-box {
   margin-top: var(--space-md);
   padding: var(--space-md);

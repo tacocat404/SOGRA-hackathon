@@ -50,6 +50,10 @@
         { name: "파스타면", icon: "🍝" },
         { name: "된장", icon: "🫘" },
         { name: "밥", icon: "🍚" },
+        { name: "물", icon: "💧" },
+        { name: "소금", icon: "🧂" },
+        { name: "참기름", icon: "✨" },
+        { name: "참깨", icon: "🌾" },
       ],
       tools: [
         { name: "프라이팬", icon: "🍳" },
@@ -59,6 +63,8 @@
         { name: "계량컵", icon: "🥛" },
         { name: "젓가락", icon: "🥢" },
         { name: "숟가락", icon: "🥄" },
+        { name: "그릇", icon: "🥣" },
+        { name: "랩", icon: "📦" },
       ],
     },
   };
@@ -84,8 +90,9 @@
       name: "계란찜",
       emoji: "🥚",
       tierClass: "silver",
-      desc: "계량 / 섞기 / 끓이기 타이머",
-      ingredients: ["계란"],
+      desc: "계량 / 섞기 / 전자레인지 타이머",
+      ingredients: ["계란", "물", "소금", "참기름", "대파", "참깨"],
+      tools: ["그릇", "숟가락", "전자레인지", "랩"],
     },
     {
       name: "간장 계란볶음밥",
@@ -134,6 +141,7 @@
     { name: "소고기", icon: "🥩" }, { name: "우유", icon: "🥛" }, { name: "버터", icon: "🧈" },
     { name: "식용유", icon: "🫗" }, { name: "소금", icon: "🧂" }, { name: "설탕", icon: "🍬" },
     { name: "후추", icon: "🌶️" }, { name: "고춧가루", icon: "🌶️" }, { name: "참기름", icon: "✨" },
+    { name: "참깨", icon: "🌾" },
     { name: "식초", icon: "🍶" }, { name: "라면", icon: "🍜" }, { name: "김", icon: "🍙" },
     { name: "콩나물", icon: "🌱" }, { name: "버섯", icon: "🍄" }, { name: "토마토소스", icon: "🍅" },
     { name: "치즈", icon: "🧀" }, { name: "베이컨", icon: "🥓" }, { name: "새우", icon: "🦐" },
@@ -148,6 +156,7 @@
 
   /** 추가 가능한 전체 도구 목록 */
   var TOOL_CATALOG = [
+    { name: "그릇", icon: "🥣" },
     { name: "프라이팬", icon: "🍳" }, { name: "냄비", icon: "🫕" }, { name: "전자레인지", icon: "📻" },
     { name: "도마", icon: "🔪" }, { name: "계량컵", icon: "🥛" }, { name: "젓가락", icon: "🥢" },
     { name: "숟가락", icon: "🥄" }, { name: "칼", icon: "🔪" }, { name: "가위", icon: "✂️" },
@@ -508,10 +517,22 @@
     });
   }
 
-  function analyzeRecipes(ownedNames, userXp) {
+  function getOwnedToolNames() {
+    var profile = getUserProfile();
+    if (!profile || !profile.tools) return [];
+    return profile.tools.map(function (item) {
+      return item.name;
+    });
+  }
+
+  function analyzeRecipes(ownedNames, ownedToolNames, userXp) {
     var owned = {};
     ownedNames.forEach(function (name) {
       owned[name] = true;
+    });
+    var ownedTools = {};
+    (ownedToolNames || []).forEach(function (name) {
+      ownedTools[name] = true;
     });
     var xp = typeof userXp === "number" ? userXp : 0;
 
@@ -519,13 +540,18 @@
       var missing = recipe.ingredients.filter(function (ing) {
         return !owned[ing];
       });
+      var toolList = recipe.tools || [];
+      var missingTools = toolList.filter(function (tool) {
+        return !ownedTools[tool];
+      });
       var tierUnlocked = isRecipeTierUnlocked(xp, recipe.tierClass);
       return {
         recipe: recipe,
         tierUnlocked: tierUnlocked,
         tierRequired: getRankByTierClass(recipe.tierClass),
-        canCook: tierUnlocked && missing.length === 0,
+        canCook: tierUnlocked && missing.length === 0 && missingTools.length === 0,
         missing: missing,
+        missingTools: missingTools,
       };
     }).sort(function (a, b) {
       if (a.tierUnlocked !== b.tierUnlocked) return a.tierUnlocked ? -1 : 1;
@@ -541,7 +567,8 @@
     var profile = getUserProfile();
     var userXp = profile ? profile.xp : 0;
     var owned = getOwnedIngredientNames();
-    var results = analyzeRecipes(owned, userXp);
+    var ownedTools = getOwnedToolNames();
+    var results = analyzeRecipes(owned, ownedTools, userXp);
 
     list.innerHTML = "";
 
@@ -574,18 +601,33 @@
         tierLock.textContent =
           "🔒 " + item.tierRequired.title + " 티어 이상 필요 (현재 " + getRankByXp(userXp).title + ")";
         card.appendChild(tierLock);
-      } else if (!ready && item.missing.length > 0) {
-        var missWrap = document.createElement("div");
-        missWrap.className = "recipe-pick__missing";
-        missWrap.innerHTML = "<span class=\"recipe-pick__missing-label\">부족한 재료</span>";
-        var ul = document.createElement("ul");
-        item.missing.forEach(function (name) {
-          var li = document.createElement("li");
-          li.textContent = name;
-          ul.appendChild(li);
-        });
-        missWrap.appendChild(ul);
-        card.appendChild(missWrap);
+      } else if (!ready) {
+        if (item.missing.length > 0) {
+          var missWrap = document.createElement("div");
+          missWrap.className = "recipe-pick__missing";
+          missWrap.innerHTML = "<span class=\"recipe-pick__missing-label\">부족한 재료</span>";
+          var ul = document.createElement("ul");
+          item.missing.forEach(function (name) {
+            var li = document.createElement("li");
+            li.textContent = name;
+            ul.appendChild(li);
+          });
+          missWrap.appendChild(ul);
+          card.appendChild(missWrap);
+        }
+        if (item.missingTools.length > 0) {
+          var toolWrap = document.createElement("div");
+          toolWrap.className = "recipe-pick__missing recipe-pick__missing--tools";
+          toolWrap.innerHTML = "<span class=\"recipe-pick__missing-label\">부족한 도구</span>";
+          var toolUl = document.createElement("ul");
+          item.missingTools.forEach(function (name) {
+            var li = document.createElement("li");
+            li.textContent = name;
+            toolUl.appendChild(li);
+          });
+          toolWrap.appendChild(toolUl);
+          card.appendChild(toolWrap);
+        }
       }
 
       list.appendChild(card);
@@ -597,8 +639,39 @@
     if (!container) return;
 
     container.innerHTML = "";
+    var profile = getUserProfile();
+    var userXp = profile ? profile.xp : 0;
+    var owned = getOwnedIngredientNames();
+    var ownedTools = getOwnedToolNames();
+    var analyzed = {};
+    analyzeRecipes(owned, ownedTools, userXp).forEach(function (item) {
+      analyzed[item.recipe.name] = item;
+    });
+
     RECIPE_CATALOG.forEach(function (recipe) {
       var tierRank = getRankByTierClass(recipe.tierClass);
+      var info = analyzed[recipe.name];
+      var reqParts = ['<span class="recipe-req__label">재료</span> ' + recipe.ingredients.join(", ")];
+      if (recipe.tools && recipe.tools.length) {
+        reqParts.push('<span class="recipe-req__label">도구</span> ' + recipe.tools.join(", "));
+      }
+      var statusHtml = "";
+      if (info) {
+        if (!info.tierUnlocked) {
+          statusHtml =
+            '<p class="recipe-status recipe-status--lock">🔒 ' +
+            tierRank.title +
+            " 티어 이상 필요</p>";
+        } else if (info.canCook) {
+          statusHtml = '<p class="recipe-status recipe-status--ready">✓ 지금 만들 수 있어요</p>';
+        } else {
+          var bits = [];
+          if (info.missing.length) bits.push("재료 " + info.missing.join(", "));
+          if (info.missingTools.length) bits.push("도구 " + info.missingTools.join(", "));
+          statusHtml =
+            '<p class="recipe-status recipe-status--lack">부족: ' + bits.join(" · ") + "</p>";
+        }
+      }
       var article = document.createElement("article");
       article.className = "recipe";
       article.innerHTML =
@@ -606,7 +679,9 @@
         tierRank.icon + " " + tierRank.title +
         "</span>" +
         "<h4>" + recipe.emoji + " " + recipe.name + "</h4>" +
-        '<p class="muted">' + (recipe.desc || "") + "</p>";
+        '<p class="muted">' + (recipe.desc || "") + "</p>" +
+        '<p class="recipe-req">' + reqParts.join(" · ") + "</p>" +
+        statusHtml;
       container.appendChild(article);
     });
   }

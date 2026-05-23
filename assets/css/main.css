@@ -1,0 +1,363 @@
+/* Main page layout */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.hero-left {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.hero-left h1 {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-lg);
+}
+
+.hero-right {
+  padding: var(--space-md);
+}
+
+.streak-card {
+  padding: var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  height: 100%;
+}
+
+.streak-card__wrap {
+  position: relative;
+  margin-top: 4px;
+}
+
+.streak-card.is-locked .streak-body {
+  filter: blur(8px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+
+.streak-lock {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: rgba(13, 17, 23, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.streak-card.is-locked .streak-lock {
+  display: flex;
+}
+
+.streak-lock__box {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  background: rgba(28, 33, 40, 0.92);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-width: 260px;
+  width: 100%;
+}
+
+.streak-lock__icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.streak-lock__title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.streak-lock__desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-md);
+  line-height: 1.5;
+}
+
+.streak-lock__btn {
+  width: 100%;
+  padding: 12px;
+}
+
+.streak-badge--locked {
+  color: var(--text-secondary);
+  background: var(--surface-2);
+}
+
+.streak-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.streak-card__title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.streak-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warn);
+  background: rgba(255, 176, 32, 0.12);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.streak-card__sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.cal-header {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  transition: transform var(--transition);
+}
+
+.cal-day:not(.empty):hover {
+  transform: scale(1.08);
+}
+
+.cal-day.empty {
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-day.done {
+  background: #238636;
+  color: #fff;
+}
+
+.cal-day.miss {
+  background: var(--danger);
+  color: #fff;
+}
+
+.cal-day.today {
+  box-shadow: 0 0 0 2px var(--brand);
+}
+
+.cal-day.future {
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+}
+
+.streak-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: var(--space-md);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.streak-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+}
+
+.legend-dot.done {
+  background: #238636;
+}
+
+.legend-dot.miss {
+  background: var(--danger);
+}
+
+.streak-summary {
+  margin-top: var(--space-md);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.streak-summary strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-text);
+  letter-spacing: -0.03em;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: var(--space-md);
+}
+
+.recipe {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  transition: background var(--transition);
+}
+
+.recipe:hover {
+  background: var(--surface-hover);
+}
+
+.recipe h4 {
+  margin: 8px 0 4px;
+  font-size: 15px;
+}
+
+.quest-box {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  border: 1px solid rgba(240, 68, 82, 0.25);
+}
+
+.quest-box p {
+  font-size: 14px;
+  color: #ffc9ce;
+  margin-top: 6px;
+}
+
+.quest-box p:first-child {
+  margin-top: 0;
+}
+
+.flowline {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+
+.node {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-cta {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background: linear-gradient(135deg, var(--surface), var(--bg-elevated));
+}
+
+.footer-cta h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.inline-streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--warn);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .grid-3,
+  .grid-2,
+  .recipes,
+  .flowline {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

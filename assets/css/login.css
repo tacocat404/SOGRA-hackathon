@@ -1,0 +1,43 @@
+/* Login page */
+body.page-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.login-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-wrap .logo {
+  justify-content: center;
+  margin-bottom: var(--space-xl);
+}
+
+.login-panel {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.login-panel h1 {
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.03em;
+}
+
+.login-panel .login-sub {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 8px 0 var(--space-lg);
+  line-height: 1.6;
+}
+
+.login-panel .btn-main {
+  margin-top: 4px;
+  padding: 15px;
+  font-size: 16px;
+  border-radius: var(--radius-sm);
+}

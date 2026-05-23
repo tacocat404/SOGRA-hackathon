@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 정보 - CookQuest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/profile.css" />
+</head>
+<body data-page="profile">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="../mainpage/mainpage.html">
+        <div class="logo-badge" aria-hidden="true">🍳</div>
+        <span>CookQuest</span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-ghost btn-profile" href="profile.html" id="loginBtn">내 정보</a>
+        <a class="btn btn-main" href="../mainpage/mainpage.html">홈</a>
+      </div>
+    </nav>
+
+    <main class="panel" style="overflow: hidden">
+      <header class="profile-hero">
+        <div class="profile-avatar" aria-hidden="true">🐱</div>
+        <h1 id="profileName">님</h1>
+        <p class="profile-id" id="profileId">@user</p>
+        <div class="rank-card">
+          <span class="rank-card__title" id="rankTitle">🌱 주방 새싹</span>
+          <span class="rank-card__tier" id="rankTier">Tier 1</span>
+        </div>
+      </header>
+
+      <section class="xp-section" aria-labelledby="xp-heading">
+        <div class="xp-head">
+          <h2 id="xp-heading">경험치</h2>
+          <span class="xp-value" id="xpValue">0 XP</span>
+        </div>
+        <div class="xp-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="xp-bar-fill" id="xpBar"></div>
+        </div>
+        <p class="xp-detail" id="xpDetail"></p>
+      </section>
+
+      <section class="profile-section" aria-labelledby="recipe-heading">
+        <h2 id="recipe-heading">가능한 요리</h2>
+        <p class="section-desc">지금 도전할 수 있는 레시피예요</p>
+        <div class="badge-list" id="recipeList"></div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="ingredient-heading">
+        <h2 id="ingredient-heading">보유 재료</h2>
+        <p class="section-desc">요리에 쓸 수 있는 재료 능력</p>
+        <div class="ability-grid" id="ingredientList"></div>
+      </section>
+
+      <section class="profile-section" aria-labelledby="tool-heading">
+        <h2 id="tool-heading">보유 도구</h2>
+        <p class="section-desc">주방에서 사용 가능한 도구 능력</p>
+        <div class="ability-grid" id="toolList"></div>
+      </section>
+
+      <div class="profile-actions">
+        <a class="btn btn-ghost btn-block" href="../mainpage/mainpage.html">메인으로</a>
+        <button type="button" class="btn btn-ghost btn-block" id="logoutBtn">로그아웃</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/cookquest.js"></script>
+</body>
+</html>

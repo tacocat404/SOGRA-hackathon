@@ -1,0 +1,48 @@
+/* CookQuest design tokens — Toss-inspired clarity on dark base */
+:root {
+  --bg: #0d1117;
+  --bg-elevated: #161b22;
+  --surface: #1c2128;
+  --surface-2: #22272e;
+  --surface-hover: #2d333b;
+
+  --text: #f0f3f6;
+  --text-secondary: #8b949e;
+  --text-tertiary: #6e7681;
+
+  --brand: #3182f6;
+  --brand-hover: #1b64da;
+  --brand-soft: rgba(49, 130, 246, 0.14);
+
+  --accent: #3ecf8e;
+  --accent-soft: rgba(62, 207, 142, 0.12);
+  --accent-text: #aff5c8;
+
+  --warn: #ffb020;
+  --danger: #f04452;
+  --danger-soft: rgba(240, 68, 82, 0.12);
+
+  --line: rgba(240, 246, 252, 0.1);
+  --line-strong: rgba(240, 246, 252, 0.16);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Segoe UI", "Noto Sans KR", sans-serif;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1080px;
+}

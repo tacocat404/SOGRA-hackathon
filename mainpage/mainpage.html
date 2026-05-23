@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookQuest - 자취생 요리 코치</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="main">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="mainpage.html">
+        <div class="logo-badge" aria-hidden="true">🍳</div>
+        <span>CookQuest</span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-ghost" href="../login/login.html" id="loginBtn">로그인</a>
+        <button type="button" class="btn btn-main">지금 시작</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <article class="panel hero-left">
+        <span class="eyebrow">AI × 요리 × 게임</span>
+        <h1>자취생의 주방을<br />퀘스트로 바꾸다</h1>
+        <p class="muted">
+          요리가 막막한 자취생을 위해, 레시피를 짧은 미션 단위로 쪼개고
+          타이머·게이지·XP로 진행을 시각화합니다. 배달 대신 직접 요리하는 루틴을 만듭니다.
+        </p>
+        <div class="chips">
+          <span class="chip">🤖 AI 재료 추천</span>
+          <span class="chip">⏱️ 15초 미션</span>
+          <span class="chip">🏆 XP / 레벨업</span>
+          <span class="chip">🧹 설거지 스트릭</span>
+        </div>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-main">요리 시작하기</button>
+          <button type="button" class="btn btn-ghost">데모 보기</button>
+        </div>
+      </article>
+
+      <aside class="panel hero-right">
+        <div class="streak-card" id="streakCard">
+          <div class="streak-card__head">
+            <span class="streak-card__title">🧽 설거지 스트릭</span>
+            <span class="streak-badge" id="streakCount">—</span>
+          </div>
+          <div class="streak-card__wrap">
+            <div class="streak-lock" id="streakLock" aria-hidden="true">
+              <div class="streak-lock__box">
+                <span class="streak-lock__icon" aria-hidden="true">🔒</span>
+                <p class="streak-lock__title">로그인하세요</p>
+                <p class="streak-lock__desc">로그인하면 나만의 설거지 스트릭을 볼 수 있어요</p>
+                <a class="btn btn-main streak-lock__btn" id="streakLoginBtn" href="../login/login.html">로그인</a>
+              </div>
+            </div>
+            <div class="streak-body" id="streakBody">
+              <p class="streak-card__sub">하는 날은 초록, 안 한 날은 빨강 — 한눈에 루틴을 확인하세요</p>
+              <div class="cal-header" id="calMonth"></div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+              <div class="cal-grid" id="streakGrid" role="grid" aria-label="이번 달 설거지 달력"></div>
+              <div class="streak-legend">
+                <span><i class="legend-dot done"></i> 완료</span>
+                <span><i class="legend-dot miss"></i> 미완료</span>
+              </div>
+              <div class="streak-summary">
+                <span>이번 달 완료</span>
+                <strong id="monthDone">0일</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-3 section-gap">
+      <div class="panel card">
+        <h3>입력 기반 개인화</h3>
+        <p class="muted">요리 도구, 보유 재료, 숙련도를 입력하면 난이도에 맞는 레시피를 추천합니다.</p>
+        <div class="kpi">난이도 4단계</div>
+      </div>
+      <div class="panel card">
+        <h3>명확한 수치 가이드</h3>
+        <p class="muted">"노릇노릇" 대신 시간·횟수·ml 단위로 안내해 실패를 줄입니다.</p>
+        <div class="kpi">15초 단위 미션</div>
+      </div>
+      <div class="panel card">
+        <h3>요리 후 뒷정리 연계</h3>
+        <p class="muted">제때 정리하면 설거지 스트릭과 보너스 XP를 획득합니다.</p>
+        <div class="kpi">스트릭 보상</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel card">
+        <h3>초기 제공 레시피</h3>
+        <div class="recipes">
+          <article class="recipe">
+            <span class="tag">입문</span>
+            <h4>🍝 파스타</h4>
+            <p class="muted">면 삶기 / 소스 졸이기 / 플레이트</p>
+          </article>
+          <article class="recipe">
+            <span class="tag">초급</span>
+            <h4>🍳 간장 계란볶음밥</h4>
+            <p class="muted">재료 손질 / 볶기 타이밍 / 불 조절</p>
+          </article>
+          <article class="recipe">
+            <span class="tag">입문</span>
+            <h4>🥚 계란찜</h4>
+            <p class="muted">계량 / 섞기 카운트 / 끓이기 타이머</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <h3>요리 완료 직전 실전 팁</h3>
+        <p class="muted">상태 감지형 팁으로 마지막 실패를 막습니다.</p>
+        <div class="quest-box">
+          <p>기름이 많아요 → 키친타월로 닦고 재료 투입</p>
+          <p>탄 부분이 보여요 → 물 2스푼 추가 후 약불 전환</p>
+        </div>
+        <h3 style="margin-top: 20px">오염도 상태</h3>
+        <p class="muted">요리 직후 🙂 → 30분 😐 → 2시간 🤢</p>
+        <div class="progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+          <div class="bar" style="width: 68%"></div>
+        </div>
+        <p class="inline-streak">🔥 청소 스트릭 4일 연속</p>
+      </div>
+    </section>
+
+    <section class="panel card section-gap">
+      <h3>유저 플로우</h3>
+      <p class="muted">처음부터 XP 획득까지 7단계로 이어집니다.</p>
+      <div class="flowline">
+        <div class="node">1. 재료 입력</div>
+        <div class="node">2. AI 추천</div>
+        <div class="node">3. 요리 전 팁</div>
+        <div class="node">4. STEP 진행</div>
+        <div class="node">5. 타이머</div>
+        <div class="node">6. 뒷정리</div>
+        <div class="node">7. XP 획득</div>
+      </div>
+    </section>
+
+    <section class="panel footer-cta">
+      <div>
+        <h3>배달 대신, 오늘 한 끼 퀘스트 완료</h3>
+        <p class="muted">요리를 "해야 하는 일"에서 "깨고 싶은 미션"으로 바꿉니다.</p>
+      </div>
+      <button type="button" class="btn btn-main">메인 퀘스트 시작</button>
+    </section>
+  </div>
+
+  <script src="../assets/js/cookquest.js"></script>
+</body>
+</html>

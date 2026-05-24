@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookQuest 발표자료</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg: #0a0e14;
+  --card: #131920;
+  --card2: #1a2232;
+  --border: #2a3444;
+  --green: #3fb950;
+  --green2: #56d364;
+  --green-dim: rgba(63,185,80,.12);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,.12);
+  --blue: #58a6ff;
+  --orange: #f0883e;
+  --gold: #e3b341;
+  --purple: #bc8cff;
+  --text: #e6edf3;
+  --muted: #8b949e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh; width: 100vw;
+}
+
+/* ── SLIDE ENGINE ── */
+.slides { width:100%; height:100vh; position:relative; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  padding: 40px 60px 60px;
+  opacity:0; pointer-events:none;
+  transition: opacity .5s ease;
+}
+.slide.active { opacity:1; pointer-events:all; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(.88); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes slideLeft {
+  from { opacity:0; transform:translateX(-32px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes slideRight {
+  from { opacity:0; transform:translateX(32px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes growBar { from { width:0 !important; } }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(63,185,80,.4); }
+  50%      { box-shadow: 0 0 0 12px rgba(63,185,80,0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-8px); }
+}
+@keyframes glow {
+  0%,100% { text-shadow: 0 0 20px rgba(63,185,80,.4); }
+  50%      { text-shadow: 0 0 40px rgba(63,185,80,.8), 0 0 80px rgba(63,185,80,.3); }
+}
+@keyframes countUp { from { opacity:0; } to { opacity:1; } }
+
+.slide.active .anim-1 { animation: fadeUp .5s ease both; }
+.slide.active .anim-2 { animation: fadeUp .5s .1s ease both; }
+.slide.active .anim-3 { animation: fadeUp .5s .2s ease both; }
+.slide.active .anim-4 { animation: fadeUp .5s .3s ease both; }
+.slide.active .anim-5 { animation: fadeUp .5s .4s ease both; }
+.slide.active .anim-6 { animation: fadeUp .5s .5s ease both; }
+.slide.active .anim-L { animation: slideLeft .5s .1s ease both; }
+.slide.active .anim-R { animation: slideRight .5s .1s ease both; }
+.slide.active .anim-s { animation: scaleIn .5s .15s ease both; }
+
+/* ── HEADER ── */
+.sh {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.sh-num { font-size:13px; color:var(--muted); letter-spacing:3px; text-transform:uppercase; font-weight:500; }
+.sh-logo {
+  display:flex; align-items:center; gap:8px;
+  font-size:15px; font-weight:900; color:var(--green);
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* ── TYPOGRAPHY ── */
+.title-lg { font-size:62px; font-weight:900; line-height:1.1; }
+.title-md { font-size:40px; font-weight:900; line-height:1.2; margin-bottom:22px; }
+.title-sm { font-size:22px; font-weight:700; }
+.body-lg  { font-size:18px; line-height:1.8; color:var(--muted); }
+.body-md  { font-size:16px; line-height:1.75; color:var(--muted); }
+.body-sm  { font-size:14px; line-height:1.7; color:var(--muted); }
+.g  { color:var(--green); }
+.bl { color:var(--blue); }
+.re { color:var(--red); }
+.or { color:var(--orange); }
+.go { color:var(--gold); }
+.pu { color:var(--purple); }
+.bold { font-weight:700; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px 28px;
+}
+.card-glow {
+  background: linear-gradient(135deg, rgba(63,185,80,.08), var(--card));
+  border:1px solid rgba(63,185,80,.35);
+  border-radius:16px; padding:24px 28px;
+}
+.card-red {
+  background: rgba(248,81,73,.07);
+  border:1px solid rgba(248,81,73,.3);
+  border-radius:16px; padding:24px 28px;
+}
+.card-blue {
+  background: rgba(88,166,255,.07);
+  border:1px solid rgba(88,166,255,.3);
+  border-radius:16px; padding:24px 28px;
+}
+
+/* ── TAGS ── */
+.tag {
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius:20px; padding:5px 16px; font-size:14px; font-weight:600;
+  border:1px solid;
+}
+.tag-g  { border-color:var(--green);  color:var(--green);  background:var(--green-dim); }
+.tag-b  { border-color:var(--blue);   color:var(--blue);   background:rgba(88,166,255,.08); }
+.tag-o  { border-color:var(--orange); color:var(--orange); background:rgba(240,136,62,.08); }
+.tag-r  { border-color:var(--red);    color:var(--red);    background:var(--red-dim); }
+
+/* ── GRID BACKGROUNDS ── */
+.bg-grid {
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(63,185,80,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(63,185,80,.035) 1px,transparent 1px);
+  background-size: 52px 52px;
+}
+.bg-glow-r {
+  position:absolute; right:-100px; top:-100px; z-index:-1; pointer-events:none;
+  width:600px; height:600px; border-radius:50%;
+  background: radial-gradient(circle, rgba(63,185,80,.1) 0%, transparent 65%);
+}
+.bg-glow-l {
+  position:absolute; left:-100px; bottom:-100px; z-index:-1; pointer-events:none;
+  width:500px; height:500px; border-radius:50%;
+  background: radial-gradient(circle, rgba(88,166,255,.07) 0%, transparent 65%);
+}
+
+/* ── BAR CHART ── */
+.bar-row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.bar-label { font-size:15px; color:var(--muted); min-width:170px; }
+.bar-track { flex:1; height:14px; background:var(--card2); border-radius:8px; overflow:hidden; }
+.bar-fill  { height:100%; border-radius:8px; animation:growBar .8s .4s ease both; }
+.bar-pct   { font-size:15px; font-weight:700; min-width:40px; text-align:right; }
+
+/* ── TIER BADGES ── */
+.tier-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.tier-badge {
+  border-radius:12px; padding:10px 16px; font-size:14px; font-weight:700;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  border:1px solid; min-width:82px; transition: transform .2s, box-shadow .2s;
+}
+.tier-badge:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,.4); }
+.tier-badge .ti { font-size:24px; }
+
+/* ── FEATURE GRID ── */
+.feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.feat {
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:18px 16px; display:flex; flex-direction:column; gap:8px;
+  transition: border-color .25s, transform .25s;
+  cursor:default;
+}
+.feat:hover { border-color:var(--green); transform:translateY(-3px); }
+.feat-icon { font-size:28px; }
+.feat h3 { font-size:15px; font-weight:700; }
+.feat p  { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* ── LAYER TABLE ── */
+.ltable { width:100%; border-collapse:collapse; }
+.ltable th { font-size:13px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--border); text-align:left; }
+.ltable td { font-size:14px; padding:10px 12px; border-bottom:1px solid rgba(42,52,68,.6); vertical-align:middle; }
+.ltable tr:hover td { background:rgba(255,255,255,.02); }
+.lb { display:inline-flex; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:700; }
+.lb-d { background:rgba(88,166,255,.15); color:var(--blue); }
+.lb-s { background:rgba(248,81,73,.15);  color:var(--red); }
+.lb-dm{ background:rgba(227,179,65,.15); color:var(--gold); }
+.lb-u { background:rgba(63,185,80,.15);  color:var(--green); }
+
+/* ── SECURITY CARDS ── */
+.sec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.sec-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:26px 22px; display:flex; flex-direction:column; gap:10px;
+  transition: border-color .25s, transform .25s;
+}
+.sec-card:hover { border-color:var(--red); transform:translateY(-3px); }
+.sec-icon { font-size:36px; }
+.sec-title { font-size:18px; font-weight:800; }
+.sec-chip {
+  display:inline-block; background:rgba(248,81,73,.12); border:1px solid rgba(248,81,73,.4);
+  color:var(--red); border-radius:6px; padding:3px 12px; font-size:12px; font-weight:700;
+  width:fit-content;
+}
+.sec-desc { font-size:14px; color:var(--muted); line-height:1.75; }
+
+/* ── EFFECT CARDS ── */
+.eff-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.eff {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:22px 24px; display:flex; flex-direction:column; gap:8px;
+  transition: border-color .25s;
+}
+.eff:hover { border-color:var(--green); }
+.eff-num { font-size:36px; font-weight:900; color:var(--green); line-height:1; }
+.eff h3  { font-size:17px; font-weight:700; }
+.eff p   { font-size:14px; color:var(--muted); line-height:1.7; }
+
+/* ── NAV ── */
+.nav {
+  position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:14px; z-index:100;
+  background:rgba(19,25,32,.95); border:1px solid var(--border);
+  border-radius:40px; padding:10px 22px; backdrop-filter:blur(12px);
+}
+.nav button {
+  background:none; border:none; color:var(--text); cursor:pointer;
+  font-size:20px; padding:4px 12px; border-radius:8px; transition:background .2s;
+}
+.nav button:hover { background:var(--card2); }
+.dots { display:flex; gap:7px; }
+.dot {
+  width:8px; height:8px; border-radius:50%; background:var(--border); cursor:pointer;
+  transition: background .25s, transform .25s, width .25s;
+}
+.dot.active { background:var(--green); transform:scale(1.2); width:24px; border-radius:4px; }
+.cnt { font-size:13px; color:var(--muted); min-width:40px; text-align:center; }
+
+/* ════ SLIDE 1 ════ */
+#s1 { justify-content:center; }
+#s1 .sub { font-size:20px; color:var(--muted); line-height:1.8; margin:18px 0 28px; max-width:700px; }
+#s1 .tags { display:flex; gap:10px; margin-bottom:40px; }
+#s1 .presenter { border-top:1px solid var(--border); padding-top:22px; font-size:16px; color:var(--muted); }
+#s1 .presenter strong { color:var(--text); font-size:18px; }
+#s1 .big { font-size:72px; font-weight:900; line-height:1.1; }
+#s1 .big span { color:var(--green); animation:glow 3s ease-in-out infinite; }
+#s1 .right-panel {
+  position:absolute; right:60px; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:14px; opacity:.6;
+}
+.mock-item {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:14px 18px; font-size:14px; display:flex; align-items:center; gap:10px;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ════ SLIDE 2 ════ */
+#s2 .row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+/* ════ SLIDE 3 ════ */
+#s3 .compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+#s3 li { font-size:15px; color:var(--muted); margin-bottom:10px; padding-left:20px; position:relative; list-style:none; }
+#s3 li::before { position:absolute; left:0; }
+#s3 li.ok::before { content:'✓'; color:var(--green); }
+#s3 li.no::before { content:'✗'; color:var(--red); }
+
+/* ════ Q&A ════ */
+#s8 { justify-content:center; align-items:center; text-align:center; }
+#s8 .qa-emoji { font-size:72px; margin-bottom:24px; animation:float 3s ease-in-out infinite; }
+#s8 h2 { font-size:38px; font-weight:900; margin-bottom:16px; line-height:1.3; }
+#s8 .team { display:flex; gap:18px; justify-content:center; margin-top:28px; }
+#s8 .tm { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 28px; }
+#s8 .tm strong { color:var(--green); display:block; font-size:18px; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="slides">
+
+<!-- ══ S1: TITLE ══ -->
+<div class="slide" id="s1">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-r"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">COOKQUEST · 2026 해커톤</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="anim-2 tags">
+    <span class="tag tag-g">🎮 게임화</span>
+    <span class="tag tag-b">🤖 AI 추천</span>
+    <span class="tag tag-o">🍳 자취생</span>
+  </div>
+  <div class="big anim-3">자취생의 주방을<br><span>퀘스트로 바꾸다</span></div>
+  <p class="sub anim-4">레시피를 단계별 미션으로 분리하고 타이머·XP·티어로<br>성장을 시각화하는 게임형 요리 루틴 앱</p>
+  <div class="anim-5 presenter">
+    <strong>김민준</strong> · 충남대학교 AI학과 26학번 &nbsp;|&nbsp; 공동 개발 <strong>정은석</strong>
+  </div>
+  <div class="right-panel anim-6" style="animation-delay:0s;">
+    <div class="mock-item" style="animation-delay:0s;">🏆 마스터 달성! <span class="g bold">+500 XP</span></div>
+    <div class="mock-item" style="animation-delay:.5s;">⏱️ STEP 2 완료 <span class="g bold">+30 XP</span></div>
+    <div class="mock-item" style="animation-delay:1s;">🧹 청소 스트릭 <span class="g bold">7일 연속!</span></div>
+    <div class="mock-item" style="animation-delay:1.5s;">💰 이번 달 <span class="g bold">-18만원</span> 절약</div>
+  </div>
+</div>
+
+<!-- ══ S2: 문제 ══ -->
+<div class="slide" id="s2">
+  <div class="bg-grid"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">02 · 문제 정의</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2">자취생이 요리를 기피하는 <span class="g">진짜 이유</span></div>
+  <div class="row">
+    <div>
+      <div class="card anim-L" style="margin-bottom:16px;">
+        <div class="body-sm bold" style="margin-bottom:14px;color:var(--muted);">자취생 평균 배달 지출</div>
+        <div style="font-size:56px;font-weight:900;color:var(--green);line-height:1;">37만원</div>
+        <div class="body-sm" style="margin-top:6px;">/ 월 &nbsp;·&nbsp; 연 444만원 &nbsp;·&nbsp; 하루 1.2회 이상 주문</div>
+      </div>
+      <div class="card anim-L" style="animation-delay:.2s;">
+        <div class="body-sm bold" style="margin-bottom:14px;color:var(--muted);">요리를 안 하는 이유 (복수응답)</div>
+        <div class="bar-row">
+          <span class="bar-label">귀찮아서</span>
+          <div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--red);"></div></div>
+          <span class="bar-pct re">78%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">방법을 몰라서</span>
+          <div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--orange);"></div></div>
+          <span class="bar-pct or">61%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">재료 준비 번거로움</span>
+          <div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--gold);"></div></div>
+          <span class="bar-pct go">54%</span>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <span class="bar-label">성취감이 없어서</span>
+          <div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--green);"></div></div>
+          <span class="bar-pct g">43%</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card anim-R">
+        <div class="body-sm bold" style="margin-bottom:14px;color:var(--muted);">보상 구조 비교</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--card2);border-radius:10px;">
+            <span style="font-size:24px;">🎮</span>
+            <div><div class="body-sm bold" style="color:var(--text);">게임</div><div class="body-sm g">10분 플레이 → 즉시 레벨업 · 아이템 획득</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--card2);border-radius:10px;">
+            <span style="font-size:24px;">📱</span>
+            <div><div class="body-sm bold" style="color:var(--text);">SNS</div><div class="body-sm bl">스크롤 한 번 → 즉각 도파민</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--red-dim);border-radius:10px;border:1px solid rgba(248,81,73,.3);">
+            <span style="font-size:24px;">🍳</span>
+            <div><div class="body-sm bold" style="color:var(--text);">요리</div><div class="body-sm re">30분 투자 → 그냥 밥 한 끼</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-glow anim-R" style="animation-delay:.2s;">
+        <div class="body-lg bold" style="margin-bottom:8px;">💡 핵심 문제 정의</div>
+        <div class="body-md">"귀찮음"이 아니라 <span class="g bold">즉각적 보상의 부재</span>가 문제입니다.<br>
+        요리에는 레벨업도, 스트릭도, 피드백도 없습니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3: 해결책 ══ -->
+<div class="slide" id="s3">
+  <div class="bg-grid"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">03 · 해결책</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2">레시피를 <span class="g">클리어</span>하게 만들다</div>
+  <div class="compare">
+    <div class="card-red anim-L">
+      <div class="body-md bold re" style="margin-bottom:14px;">❌ 기존 앱 (냉파 · 만개의레시피)</div>
+      <ul>
+        <li class="no">텍스트 레시피 나열만 제공</li>
+        <li class="no">사용자가 직접 결정해야 함</li>
+        <li class="no">완료해도 아무 보상 없음</li>
+        <li class="no" style="margin-bottom:0;">지속 동기 부재</li>
+      </ul>
+    </div>
+    <div class="card-glow anim-R">
+      <div class="body-md bold g" style="margin-bottom:14px;">✓ CookQuest</div>
+      <ul>
+        <li class="ok">단계별 타이머로 조리 미션화</li>
+        <li class="ok">완료 시 XP 획득 · 티어 성장</li>
+        <li class="ok">보유 재료·도구 분석 → 자동 추천</li>
+        <li class="ok" style="margin-bottom:0;">설거지 스트릭으로 루틴 형성</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card anim-3">
+    <div class="body-md bold" style="margin-bottom:16px;color:var(--muted);">🏆 8단계 티어 시스템 — 돌멩이부터 마스터까지</div>
+    <div class="tier-row">
+      <div class="tier-badge" style="border-color:#777;color:#999;background:rgba(120,120,120,.08);"><span class="ti">🪨</span>돌멩이</div>
+      <div class="tier-badge" style="border-color:#cd7f32;color:#cd7f32;background:rgba(205,127,50,.08);"><span class="ti">🥉</span>브론즈</div>
+      <div class="tier-badge" style="border-color:#aaa;color:#ccc;background:rgba(170,170,170,.08);"><span class="ti">🥈</span>실버</div>
+      <div class="tier-badge" style="border-color:#e3b341;color:#e3b341;background:rgba(227,179,65,.08);"><span class="ti">🥇</span>골드</div>
+      <div class="tier-badge" style="border-color:#4fc3f7;color:#4fc3f7;background:rgba(79,195,247,.08);"><span class="ti">💎</span>플래티넘</div>
+      <div class="tier-badge" style="border-color:#b39ddb;color:#b39ddb;background:rgba(179,157,219,.08);"><span class="ti">💠</span>다이아</div>
+      <div class="tier-badge" style="border-color:#f48fb1;color:#f48fb1;background:rgba(244,143,177,.08);"><span class="ti">💎</span>루비</div>
+      <div class="tier-badge" style="border-color:var(--green);color:var(--green);background:var(--green-dim);animation:pulse 2s infinite;"><span class="ti">👑</span>마스터</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4: 기능 ══ -->
+<div class="slide" id="s4">
+  <div class="bg-grid"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">04 · 핵심 기능</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2">게임처럼 요리하는 <span class="g">8가지 시스템</span></div>
+  <div class="feat-grid">
+    <div class="feat anim-2">
+      <span class="feat-icon">🔑</span>
+      <h3>로그인 · 프로필</h3>
+      <p>회원 인증으로 도구·재료·XP 영구 저장, 어디서든 이어하기</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.05s;">
+      <span class="feat-icon">📊</span>
+      <h3>XP 기반 티어</h3>
+      <p>요리 완료마다 XP 획득, 8단계 성장으로 실력 시각화</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.1s;">
+      <span class="feat-icon">🍽️</span>
+      <h3>티어별 레시피 잠금</h3>
+      <p>필요 티어·재료·도구가 설정된 단계적 도전 시스템</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.15s;">
+      <span class="feat-icon">⚔️</span>
+      <h3>요리 퀘스트</h3>
+      <p>조리 단계 분리 + 직관적 애니메이션 타이머로 실패 방지</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.2s;">
+      <span class="feat-icon">🧹</span>
+      <h3>뒷정리 퀘스트</h3>
+      <p>지연 시 NPC 경고 단계 상승 — 정리도 미션이 된다</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.25s;">
+      <span class="feat-icon">📅</span>
+      <h3>설거지 스트릭</h3>
+      <p>달력 기반 연속 기록 — 초록(완료) · 빨강(미완) 시각화</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.3s;">
+      <span class="feat-icon">✅</span>
+      <h3>TODO 순환 루프</h3>
+      <p>추천 → 체크 → 인벤토리 반영 → 재추천 자동 순환</p>
+    </div>
+    <div class="feat anim-2" style="animation-delay:.35s;">
+      <span class="feat-icon">🏆</span>
+      <h3>결과 화면</h3>
+      <p>절약한 돈 · XP · 다음 추천 · 부족 재료 TODO 한눈에</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5: 아키텍처 ══ -->
+<div class="slide" id="s5">
+  <div class="bg-grid"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">05 · 아키텍처 & 협업</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2"><span class="g">4-Layer 설계</span> + 바이브 코딩으로 완성</div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card anim-L">
+        <div class="body-sm bold" style="color:var(--muted);margin-bottom:14px;">계층 분리 아키텍처 — 위→아래 단방향 의존</div>
+        <table class="ltable">
+          <tr><th>계층</th><th>파일</th><th>역할</th></tr>
+          <tr>
+            <td><span class="lb lb-d">데이터</span></td>
+            <td class="body-sm" style="color:var(--muted);">constants.js</td>
+            <td class="body-sm" style="color:var(--muted);">레시피·재료·티어 정적 데이터 단일 출처</td>
+          </tr>
+          <tr>
+            <td><span class="lb lb-s">보안</span></td>
+            <td class="body-sm" style="color:var(--muted);">security.js</td>
+            <td class="body-sm" style="color:var(--muted);">인증·세션·XSS 방어 전담</td>
+          </tr>
+          <tr>
+            <td><span class="lb lb-dm">도메인</span></td>
+            <td class="body-sm" style="color:var(--muted);">core/rank, profile…</td>
+            <td class="body-sm" style="color:var(--muted);">비즈니스 로직만 — UI 없음</td>
+          </tr>
+          <tr>
+            <td><span class="lb lb-u">UI</span></td>
+            <td class="body-sm" style="color:var(--muted);">cookquest.js…</td>
+            <td class="body-sm" style="color:var(--muted);">화면 렌더링 & 이벤트 처리</td>
+          </tr>
+        </table>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--green-dim);border-radius:8px;border-left:3px solid var(--green);">
+          <span class="body-sm g bold">SRP 원칙</span><span class="body-sm"> — 보안·도메인·UI 수정 시 타 계층 무영향, 어디서든 도메인 로직 재사용 가능</span>
+        </div>
+      </div>
+      <div class="card-blue anim-L" style="animation-delay:.15s;">
+        <div class="body-md bold bl" style="margin-bottom:8px;">⚡ 바이브 코딩 전략</div>
+        <div class="body-md">아키텍처 먼저 설계 → AI(Claude · Cursor)를 <span class="bl bold">통제하며</span> 개발<br>무작정 복붙이 아닌 구조화된 생산성 극대화</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card anim-R">
+        <div class="body-md bold" style="margin-bottom:14px;color:var(--muted);">👥 2인 팀 역할 분담</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:14px 16px;background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);border-radius:10px;">
+            <div class="body-md bold bl" style="margin-bottom:8px;">👨‍💻 김민준</div>
+            <div class="body-sm" style="color:var(--muted);">· 메인페이지 구성 · 전체 디자인 틀 설계<br>· 로그인 · 세부 시스템 · 보안 레이어<br>· 정은석 핵심 시스템 병합 통합</div>
+          </div>
+          <div style="padding:14px 16px;background:rgba(188,140,255,.06);border:1px solid rgba(188,140,255,.2);border-radius:10px;">
+            <div class="body-md bold pu" style="margin-bottom:8px;">👨‍💻 정은석</div>
+            <div class="body-sm" style="color:var(--muted);">· 요리 선택 후 애니메이션 디자인<br>· 결과 페이지 · 핵심 퀘스트 플로우 구현</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6: 보안 ══ -->
+<div class="slide" id="s6">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-l"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">06 · 프론트엔드 보안</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2">서버 없이 구현한 <span class="re">프로덕션 수준</span> 보안</div>
+  <div class="sec-grid">
+    <div class="sec-card anim-2">
+      <span class="sec-icon">🔒</span>
+      <div class="sec-title">Brute Force 방어</div>
+      <span class="sec-chip">SHA-256 + Lockout</span>
+      <p class="sec-desc">Web Crypto API 기반 <span class="re bold">SHA-256 해싱</span>으로 비밀번호를 평문 저장하지 않으며, 로그인 5회 실패 시 <span class="re bold">15분 계정 잠금</span>으로 무차별 대입 원천 차단</p>
+    </div>
+    <div class="sec-card anim-2" style="animation-delay:.1s;">
+      <span class="sec-icon">🛡️</span>
+      <div class="sec-title">데이터 위변조 방어</div>
+      <span class="sec-chip">HMAC-SHA256 서명</span>
+      <p class="sec-desc">세션 · 로컬스토리지 데이터에 <span class="re bold">HMAC-SHA256 디지털 서명</span> 적용. 사용자가 XP·티어를 직접 조작하는 변조 시도를 감지하고 거부</p>
+    </div>
+    <div class="sec-card anim-2" style="animation-delay:.2s;">
+      <span class="sec-icon">🧹</span>
+      <div class="sec-title">XSS / Injection 방어</div>
+      <span class="sec-chip">화이트리스트 Sanitize</span>
+      <p class="sec-desc">모든 입력값에 <span class="re bold">화이트리스트 기반 검증</span> 및 DOM 안전 렌더링 적용. innerHTML 직접 주입 배제로 스크립트 삽입 공격 표면 제거</p>
+    </div>
+  </div>
+  <div class="anim-3" style="margin-top:18px;background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.2);border-radius:12px;padding:16px 24px;border-left:3px solid var(--red);">
+    <div class="body-md" style="color:var(--muted);font-style:italic;">"대부분의 해커톤 데모는 보안을 생략합니다. 하지만 저희는 프로덕션 수준의 보안 원칙을 이식했습니다. SHA-256 해싱 · 클라이언트 락아웃 · HMAC 서명 · 화이트리스트 샌니타이징 — 공격 표면을 원천 차단한 설계입니다."</div>
+  </div>
+</div>
+
+<!-- ══ S7: 기대효과 ══ -->
+<div class="slide" id="s7">
+  <div class="bg-grid"></div>
+  <div class="sh anim-1">
+    <span class="sh-num">07 · 기대효과</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="title-md anim-2"><span class="g">행동 변화</span>를 만드는 3가지 효과</div>
+  <div class="eff-grid">
+    <div class="eff anim-2">
+      <div class="eff-num">01</div>
+      <h3>🚪 요리 시작 장벽 하락</h3>
+      <p>보유 재료·도구·티어를 분석해 <span class="g bold">"지금 만들 수 있는 것"</span>을 자동 제시. 결정 피로 없이 바로 행동으로 이어짐</p>
+    </div>
+    <div class="eff anim-2" style="animation-delay:.1s;">
+      <div class="eff-num">02</div>
+      <h3>🔄 지속적 루틴 형성</h3>
+      <p>TODO 순환 루프 <span class="g bold">(추천 → 체크 → 반영 → 재추천)</span>으로 한 번의 완료가 다음 퀘스트를 자동 준비</p>
+    </div>
+    <div class="eff anim-2" style="animation-delay:.2s;">
+      <div class="eff-num">03</div>
+      <h3>💰 배달비 절감</h3>
+      <p>결과 화면에 배달 vs 직접 요리 비용 비교 제공. <span class="g bold">월 20회 직접 요리 시 약 20만원 절약</span>으로 경제적 동기 강화</p>
+    </div>
+    <div class="eff anim-2" style="animation-delay:.3s;border-color:rgba(88,166,255,.35);">
+      <div class="eff-num" style="color:var(--blue);">⚠️</div>
+      <h3>솔직한 한계 인정</h3>
+      <p><span class="go bold">"AI 추천"</span>이라 했지만 실제 자연어 처리가 아닌 <span class="go bold">비교 알고리즘</span>입니다. 전공 1학년 2인팀으로 코드 전체를 깊이 이해하지 못한 부분도 있어 아쉬움이 남습니다. 차기 버전에서는 실제 LLM 연동을 목표로 합니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S8: Q&A ══ -->
+<div class="slide" id="s8">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-r"></div>
+  <div class="bg-glow-l"></div>
+  <div class="sh anim-1" style="position:absolute;top:40px;left:60px;right:60px;">
+    <span class="sh-num">08 · Q&A</span>
+    <span class="sh-logo">🍳 CookQuest</span>
+  </div>
+  <div class="qa-emoji anim-s">🍳</div>
+  <div class="anim-2">
+    <h2>"자취생의 주방을 퀘스트로 바꾸다,<br><span class="g">CookQuest</span>였습니다."</h2>
+  </div>
+  <p class="body-lg anim-3" style="margin-top:12px;">발표를 들어주셔서 감사합니다. 질문 있으시면 편하게 말씀해 주세요!</p>
+  <div class="team anim-4">
+    <div class="tm">
+      <strong>김민준</strong>
+      <span class="body-sm">메인 · 보안 · 통합</span>
+    </div>
+    <div class="tm">
+      <strong style="color:var(--purple);">정은석</strong>
+      <span class="body-sm">애니메이션 · 결과</span>
+    </div>
+  </div>
+  <div class="anim-5" style="margin-top:20px;font-size:13px;color:var(--border);">충남대학교 AI학과 · 2026 해커톤</div>
+</div>
+
+</div><!-- /slides -->
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="go(-1)">‹</button>
+  <div class="dots" id="dots"></div>
+  <button onclick="go(1)">›</button>
+  <span class="cnt" id="cnt">1 / 8</span>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('dots');
+const cntEl  = document.getElementById('cnt');
+let cur = 0;
+
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  cntEl.textContent = (cur+1) + ' / ' + slides.length;
+}
+function go(d) { goTo(cur+d); }
+
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key===' ') { e.preventDefault(); go(1); }
+  if (e.key==='ArrowLeft') go(-1);
+});
+
+// show first slide
+slides[0].classList.add('active');
+</script>
+</body>
+</html>

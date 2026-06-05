@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookQuest — SOGRA 해커톤 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0e;
+  --surface: #13131a;
+  --surface2: #1c1c26;
+  --border: rgba(255,255,255,0.08);
+  --orange: #FF6B35;
+  --orange2: #FFB347;
+  --teal: #4ECDC4;
+  --purple: #9B59B6;
+  --text: #F5F3EE;
+  --text2: #A8A6B8;
+  --text3: #5a5870;
+  --danger: #f09595;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ─── SLIDE ENGINE ─── */
+#slides-wrapper {
+  width: 100%; height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.slide.entering {
+  animation: slideEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.leaving {
+  animation: slideLeave 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideLeave {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-20px) scale(1.02); }
+}
+
+/* Staggered child animations */
+.slide.entering .anim-1 { animation: fadeUp 0.5s 0.1s both; }
+.slide.entering .anim-2 { animation: fadeUp 0.5s 0.22s both; }
+.slide.entering .anim-3 { animation: fadeUp 0.5s 0.34s both; }
+.slide.entering .anim-4 { animation: fadeUp 0.5s 0.46s both; }
+.slide.entering .anim-5 { animation: fadeUp 0.5s 0.58s both; }
+.slide.entering .anim-6 { animation: fadeUp 0.5s 0.70s both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── BG PARTICLES ─── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── NAV BAR ─── */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(10,10,14,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 100;
+}
+
+.tb-brand {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.tb-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.tb-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tb-dot.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  transform: scale(1.3);
+}
+
+.tb-counter {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+
+/* ─── ARROW CONTROLS ─── */
+#arrow-prev, #arrow-next {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+
+#arrow-prev { left: 20px; }
+#arrow-next { right: 20px; }
+
+#arrow-prev:hover, #arrow-next:hover {
+  background: rgba(255,107,53,0.15);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+#arrow-prev:disabled, #arrow-next:disabled {
+  opacity: 0.2;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ─── PROGRESS BAR ─── */
+#pbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--surface2);
+  z-index: 100;
+}
+#pbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--orange2));
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── SLIDE CONTENT STYLES ─── */
+
+/* ── Shared ── */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  text-align: left;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(255,107,53,0.12);
+  border: 1px solid rgba(255,107,53,0.25);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.slide-title {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: clamp(32px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+
+.slide-title .hl {
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.slide-title .hl2 {
+  background: linear-gradient(135deg, var(--teal), #a8edea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.body-text {
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 2;
+  color: var(--text2);
+  word-break: keep-all;
+  max-width: 720px;
+}
+
+.body-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── SLIDE 0: OPENING ── */
+#slide-0 {
+  text-align: center;
+  align-items: center;
+}
+
+#slide-0 .slide-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-icon {
+  width: 88px; height: 88px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px;
+  margin-bottom: 28px;
+  position: relative;
+  box-shadow: 0 0 60px rgba(255,107,53,0.35);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.logo-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 40px;
+  background: radial-gradient(circle, rgba(255,107,53,0.2) 0%, transparent 70%);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.opening-title {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+
+.opening-sub {
+  font-size: clamp(15px, 1.7vw, 19px);
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.badge-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+.badge-orange {
+  background: rgba(255,107,53,0.12);
+  border-color: rgba(255,107,53,0.35);
+  color: var(--orange2);
+}
+
+.badge-teal {
+  background: rgba(78,205,196,0.1);
+  border-color: rgba(78,205,196,0.3);
+  color: var(--teal);
+}
+
+.badge-purple {
+  background: rgba(155,89,182,0.1);
+  border-color: rgba(155,89,182,0.3);
+  color: #c39bd3;
+}
+
+/* ── SLIDE 1: MOTIVATION ── */
+.quote-block {
+  background: rgba(255,107,53,0.06);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.quote-text {
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.9;
+  color: var(--text2);
+  font-style: italic;
+  word-break: keep-all;
+}
+
+.quote-text .hl {
+  color: var(--orange2);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.icon-row {
+  display: flex;
+  gap: 20px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.icon-card {
+  flex: 1;
+  min-width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.icon-card .ic-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+.icon-card .ic-label { font-size: 13px; color: var(--text2); line-height: 1.6; word-break: keep-all; }
+.icon-card .ic-label strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+
+/* ── SLIDE 2: STRATEGY ── */
+.strat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.strat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.strat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--orange), var(--orange2));
+  border-radius: 3px 0 0 3px;
+}
+
+.strat-card:nth-child(2)::before { background: linear-gradient(180deg, var(--teal), #a8edea); }
+.strat-card:nth-child(3)::before { background: linear-gradient(180deg, var(--purple), #c39bd3); }
+.strat-card:nth-child(4)::before { background: linear-gradient(180deg, #f0c27f, #e8a87c); }
+
+.strat-num {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.strat-card:nth-child(2) .strat-num { color: var(--teal); }
+.strat-card:nth-child(3) .strat-num { color: #c39bd3; }
+.strat-card:nth-child(4) .strat-num { color: #e8a87c; }
+
+.strat-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.strat-body {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text2);
+  word-break: keep-all;
+}
+
+/* ── SLIDE 2: 5-STRATEGY SCROLL ── */
+.strat-slide-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: calc(100vh - 120px);
+}
+
+.strat-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 6px;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,107,53,0.3) transparent;
+}
+
+.strat-scroll::-webkit-scrollbar { width: 4px; }
+.strat-scroll::-webkit-scrollbar-track { background: transparent; }
+.strat-scroll::-webkit-scrollbar-thumb { background: rgba(255,107,53,0.3); border-radius: 4px; }
+
+.strat-card5 {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.strat-card5:hover { border-color: rgba(255,107,53,0.3); }
+
+.strat-num5 {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-width: 54px;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.strat-card5:nth-child(2) .strat-num5 { color: var(--teal); }
+.strat-card5:nth-child(3) .strat-num5 { color: #c39bd3; }
+.strat-card5:nth-child(4) .strat-num5 { color: #f0c27f; }
+.strat-card5:nth-child(5) .strat-num5 { color: #7ec8e3; }
+
+.strat-content5 { flex: 1; }
+
+.strat-title5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+
+.strat-body5 {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text2);
+  word-break: keep-all;
+}
+
+.strat-body5 strong { color: var(--text); }
+
+/* ── SLIDE 3: PLANNING ── */
+.idea-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.idea-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  transition: all 0.2s;
+}
+
+.idea-item.chosen {
+  border-color: rgba(78,205,196,0.4);
+  background: rgba(78,205,196,0.06);
+}
+
+.idea-item.rejected {
+  opacity: 0.45;
+}
+
+.idea-num {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text3);
+  min-width: 28px;
+  padding-top: 2px;
+}
+
+.idea-item.chosen .idea-num { color: var(--teal); }
+
+.idea-content {}
+.idea-content .idea-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.idea-content .idea-desc { font-size: 13px; color: var(--text2); line-height: 1.6; word-break: keep-all; }
+
+.idea-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  align-self: center;
+}
+
+.badge-chosen { background: rgba(78,205,196,0.15); color: var(--teal); border: 1px solid rgba(78,205,196,0.3); }
+.badge-rejected { background: rgba(240,149,149,0.12); color: var(--danger); border: 1px solid rgba(240,149,149,0.25); }
+
+.role-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.role-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.role-who {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.role-card:nth-child(2) .role-who { color: var(--teal); }
+
+.role-items {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 2;
+}
+
+.role-items li::before { content: "·  "; color: var(--text3); }
+
+/* ── SLIDE 4: LESSONS ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.lesson-col {}
+
+.col-title {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.col-title.good { color: var(--teal); }
+.col-title.bad { color: var(--danger); }
+
+.lesson-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.lesson-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.good .lesson-dot { background: var(--teal); }
+.bad .lesson-dot { background: var(--danger); }
+
+.lesson-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text2);
+  word-break: keep-all;
+}
+
+.lesson-text strong { color: var(--text); }
+
+.callout-final {
+  margin-top: 20px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(78,205,196,0.06));
+  border: 1px solid rgba(255,107,53,0.2);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.callout-final .cf-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.callout-final .cf-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text2);
+  font-style: italic;
+  word-break: keep-all;
+}
+
+.callout-final .cf-text .q { color: var(--orange2); font-weight: 600; font-style: normal; }
+
+/* ── SLIDE 5: CLOSING ── */
+#slide-5 {
+  text-align: center;
+  align-items: center;
+}
+
+#slide-5 .slide-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing-award {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.award-chip {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 100px;
+  background: rgba(255,179,71,0.12);
+  border: 1px solid rgba(255,179,71,0.35);
+  color: var(--orange2);
+  letter-spacing: 0.04em;
+}
+
+.closing-title {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: clamp(36px, 5vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.closing-sub {
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 520px;
+  word-break: keep-all;
+}
+
+.closing-sub strong { color: var(--text); }
+
+.closing-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), var(--orange2));
+  border-radius: 2px;
+  margin: 28px auto;
+}
+
+.next-goals {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.goal-chip {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  transition: all 0.2s;
+}
+
+.goal-chip:hover {
+  border-color: rgba(255,107,53,0.4);
+  color: var(--text);
+}
+
+.closing-final {
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.closing-final .hl { background: linear-gradient(135deg, var(--orange), var(--orange2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.closing-logo {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 40px rgba(255,107,53,0.25);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* ─── KEYBOARD HINT ─── */
+#hint {
+  position: fixed;
+  bottom: 14px;
+  right: 24px;
+  font-size: 11px;
+  color: var(--text3);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 100;
+}
+
+.key {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ─── SLIDE NUMBER OVERLAY ─── */
+.slide-num-overlay {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Gmarket Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  z-index: 100;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .slide { padding: 70px 28px 28px; }
+  .strat-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .role-split { grid-template-columns: 1fr; }
+  #arrow-prev, #arrow-next { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="topbar">
+  <span class="tb-brand">🍳 CookQuest</span>
+  <div class="tb-nav" id="dot-nav"></div>
+  <span class="tb-counter" id="slide-counter">1 / 5</span>
+</div>
+
+<button id="arrow-prev" onclick="prevSlide()">←</button>
+<button id="arrow-next" onclick="nextSlide()">→</button>
+
+<div id="slides-wrapper">
+
+  <!-- SLIDE 0: OPENING -->
+  <div class="slide active entering" id="slide-0">
+    <div class="slide-inner">
+      <div class="logo-icon anim-1">
+        <div class="logo-glow"></div>
+        🍳
+      </div>
+      <div class="opening-title anim-2">
+        <span class="hl">CookQuest</span>
+      </div>
+      <p class="opening-sub anim-3">자취생의 주방을<br><strong style="color:var(--text)">게임으로 바꾸다</strong></p>
+      <div class="badge-row anim-4">
+        <span class="badge badge-orange">SOGRA 해커톤</span>
+        <span class="badge badge-teal">🏆 우수상</span>
+        <span class="badge badge-purple">발표자 김민준</span>
+      </div>
+      <p class="body-text anim-5" style="text-align:center; margin-top:28px; font-size:14px;">
+        오늘은 <strong>어떤 생각으로 준비하고, 기획하고, 구현했는지</strong><br>그리고 무엇을 배우고 무엇이 아쉬웠는지를 나눠보겠습니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: MOTIVATION -->
+  <div class="slide" id="slide-1">
+    <div class="slide-inner">
+      <div class="tag anim-1">🫠 참여 동기</div>
+      <h2 class="slide-title anim-2">왜 참가했나요?</h2>
+
+      <div class="quote-block anim-3">
+        <p class="quote-text">
+          처음엔 <span class="hl">참가할 생각이 없었습니다.</span><br>
+          할 줄 아는 언어는 파이썬 하나. 백엔드도 프론트엔드도, 프로젝트 경험 전무.<br>
+          3·4학년 선배들 사이에서 처참하게 패배할 것 같았거든요.
+        </p>
+      </div>
+
+      <div class="icon-row anim-4">
+        <div class="icon-card">
+          <span class="ic-emoji">👬</span>
+          <div class="ic-label">
+            <strong>동기 형의 제안</strong>
+            "같이 나가보자"는 한마디
+          </div>
+        </div>
+        <div class="icon-card">
+          <span class="ic-emoji">🎯</span>
+          <div class="ic-label">
+            <strong>직접 경험</strong>
+            해커톤이 뭔지 몸으로 알고 싶었다
+          </div>
+        </div>
+        <div class="icon-card">
+          <span class="ic-emoji">💡</span>
+          <div class="ic-label">
+            <strong>결과보다 경험</strong>
+            이 마음가짐으로 참가 결심
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: STRATEGY -->
+  <div class="slide" id="slide-2">
+    <div class="slide-inner strat-slide-inner">
+      <div class="tag anim-1">🤨 준비 전략</div>
+      <h2 class="slide-title anim-2" style="font-size:clamp(26px,3.2vw,44px); margin-bottom:18px;">약점을 <span class="hl">전략으로</span> 바꾸다</h2>
+
+      <div class="strat-scroll anim-3">
+        <div class="strat-card5">
+          <div class="strat-num5">전략 1</div>
+          <div class="strat-content5">
+            <div class="strat-title5">기술의 화려함보다 아이디어의 뾰족함에 집중하자</div>
+            <div class="strat-body5">1박 2일 안에 거창한 플랫폼을 만들려다 아무것도 못 끝내는 것보다, <strong>"하나의 불편함을 완벽하게 해결한다"</strong>는 인상을 주는 <strong>MVP</strong>에 집중하기로 했습니다.</div>
+          </div>
+        </div>
+        <div class="strat-card5">
+          <div class="strat-num5">전략 2</div>
+          <div class="strat-content5">
+            <div class="strat-title5">우리의 수준을 명확하게 정의하자</div>
+            <div class="strat-body5">코딩 실력 부족을 솔직히 인정하고 바이브 코딩을 영리하게 활용. 기획엔 ChatGPT·Gemini, 구현엔 Cursor·Claude, 발표 준비엔 Claude. 구현 환경도 <strong>익숙한 웹</strong>으로 정했습니다.</div>
+          </div>
+        </div>
+        <div class="strat-card5">
+          <div class="strat-num5">전략 3</div>
+          <div class="strat-content5">
+            <div class="strat-title5">부족한 개발 능력을 화려한 UI/UX로 연막작전하자</div>
+            <div class="strat-body5">심사위원은 코드 전체보다 기획·발표·기능에 집중한다 판단. 외부 API 연동처럼 리스크 높은 작업 대신 <strong>UI/UX 완성도</strong>에 집중, 시간 부족 시 더미 데이터 활용.</div>
+          </div>
+        </div>
+        <div class="strat-card5">
+          <div class="strat-num5">전략 4</div>
+          <div class="strat-content5">
+            <div class="strat-title5">뭐가 없더라도 있는 것처럼 발표하자</div>
+            <div class="strat-body5">발표 두려움 없음이 강점. 아무리 잘 만든 결과물도 발표에서 무너지면 감점. <strong>화려한 PPT, 치밀한 준비, 예상 질문 대비</strong>까지 철저히 준비했습니다.</div>
+          </div>
+        </div>
+        <div class="strat-card5">
+          <div class="strat-num5">전략 5</div>
+          <div class="strat-content5">
+            <div class="strat-title5">스파게티 코드를 조심하자</div>
+            <div class="strat-body5">고등학교 때 파일 하나에 몰아쓰다 기능이 사라지는 실패 경험. 이번엔 <strong>모듈러 방식</strong>과 중간중간 <strong>리팩토링</strong>(《이직 로그》에서 배운 개념)으로 코드 복잡성을 낮췄습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: PLANNING -->
+  <div class="slide" id="slide-3">
+    <div class="slide-inner">
+      <div class="tag anim-1">🍽️ 기획</div>
+      <h2 class="slide-title anim-2">4가지 아이디어,<br><span class="hl2">하나의 선택</span></h2>
+
+      <div class="idea-list anim-3">
+        <div class="idea-item rejected">
+          <div class="idea-num">1</div>
+          <div class="idea-content">
+            <div class="idea-title">정부 지원 알림 앱</div>
+            <div class="idea-desc">API·크롤링 필요 — 18시간 안에 더미 데이터 없이는 불가</div>
+          </div>
+          <span class="idea-badge badge-rejected">탈락</span>
+        </div>
+        <div class="idea-item rejected">
+          <div class="idea-num">2</div>
+          <div class="idea-content">
+            <div class="idea-title">자취생 가계부 앱</div>
+            <div class="idea-desc">금융 API + 처리할 데이터 종류 과다 — 현실적으로 무리</div>
+          </div>
+          <span class="idea-badge badge-rejected">탈락</span>
+        </div>
+        <div class="idea-item chosen">
+          <div class="idea-num">3</div>
+          <div class="idea-content">
+            <div class="idea-title">🏆 요리 게임화 앱 — CookQuest</div>
+            <div class="idea-desc">듀오링고가 언어 학습에 한 일을 요리에. "왜 써야 하나"에 명확히 답 가능</div>
+          </div>
+          <span class="idea-badge badge-chosen">선택</span>
+        </div>
+        <div class="idea-item rejected">
+          <div class="idea-num">4</div>
+          <div class="idea-content">
+            <div class="idea-title">미세먼지 창문 알림 앱</div>
+            <div class="idea-desc">구조 단순 + 타깃 너무 좁음 — 경쟁력 부족</div>
+          </div>
+          <span class="idea-badge badge-rejected">탈락</span>
+        </div>
+      </div>
+
+      <div class="role-split anim-4">
+        <div class="role-card">
+          <div class="role-who">김민준 (나)</div>
+          <ul class="role-items">
+            <li>메인 페이지 구성</li>
+            <li>전체 디자인 틀 설계</li>
+            <li>보안 레이어 + 최종 병합</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-who">은석 형</div>
+          <ul class="role-items">
+            <li>요리 선택 후 애니메이션</li>
+            <li>결과 페이지 구현</li>
+            <li>핵심 퀘스트 과정</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: LESSONS -->
+  <div class="slide" id="slide-4">
+    <div class="slide-inner">
+      <div class="tag anim-1">💡 배운 점 & 아쉬운 점</div>
+      <h2 class="slide-title anim-2">얻은 것, <span class="hl">아쉬운 것</span></h2>
+
+      <div class="two-col anim-3">
+        <div class="lesson-col good">
+          <div class="col-title good">✓ 배운 점</div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>해커톤 감각</strong> 브레인스토밍→기획→구현→발표 전 과정 체험</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>보안의 중요성</strong> Brute Force 대응, JWT, bcrypt 직접 공부</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>발표 설득법</strong> 기획 의도 + 논리적 반론이 심사위원 반응을 이끈다</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>"왜 써야 하나"</strong> 실용성이 모든 질문의 핵심이었다</div>
+          </div>
+        </div>
+
+        <div class="lesson-col bad">
+          <div class="col-title bad">✕ 아쉬운 점</div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>2시간 낭비</strong> 프론트·백 분리 시도하다가 날려버림</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>AI 과의존</strong> 프롬프트 로그 없음 → 코드가 커져서 파악 불가</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>GitHub 협업 미숙</strong> Discord + 컴퓨터 교환으로 버팀</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-dot"></div>
+            <div class="lesson-text"><strong>주제 연결성</strong> "지능형 주거 환경"과 요리앱이 동떨어져 보임 → 즉흥 반론으로 넘김</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-final anim-4">
+        <div class="cf-label">💬 심사 현장 반론</div>
+        <p class="cf-text">
+          <span class="q">"지역 청년이라면 곧 자취생입니다. 지능형 주거 환경의 목적은 결국 스마트하게 잘 먹고 잘 사는 것.</span>
+          요리를 잘하게 되면 나중에 연인에게 해줄 수도 있고요. 좋은 게 좋은 거 아닐까요?"
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: CLOSING -->
+  <div class="slide" id="slide-5">
+    <div class="slide-inner">
+      <div class="closing-logo anim-1">🍳</div>
+
+      <div class="closing-award anim-2">
+        <span class="award-chip">🏆 SOGRA 해커톤 우수상</span>
+      </div>
+
+      <div class="closing-title anim-3">
+        <span class="hl">이번엔 운,</span><br>다음엔 실력으로
+      </div>
+
+      <p class="closing-sub anim-4">
+        이번 수상은 <strong>출발점</strong>이지, 실력의 증명은 아직 아닙니다.<br>
+        다음엔 이번에 배운 것들을 제대로 써먹겠습니다.
+      </p>
+
+      <div class="closing-divider anim-5"></div>
+
+      <div class="next-goals anim-5">
+        <span class="goal-chip">GitHub 협업</span>
+        <span class="goal-chip">프롬프트 로그</span>
+        <span class="goal-chip">발표 기본기</span>
+        <span class="goal-chip">외부 API 연동</span>
+        <span class="goal-chip">모듈러 설계</span>
+      </div>
+
+      <div class="closing-final anim-6">
+        감사합니다 <span class="hl">🍳</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slides-wrapper -->
+
+<div id="pbar"><div id="pbar-fill"></div></div>
+<div class="slide-num-overlay" id="slide-num">1 / 5</div>
+<div id="hint">
+  <span class="key">←</span><span class="key">→</span> 또는 스페이스바
+</div>
+
+<script>
+const TOTAL = 6;
+let cur = 0;
+let animating = false;
+
+// ── DOT NAV ──
+const dotNav = document.getElementById('dot-nav');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('button');
+  d.className = 'tb-dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Slide ' + (i+1));
+  d.onclick = () => goTo(i);
+  dotNav.appendChild(d);
+}
+
+function updateUI() {
+  document.getElementById('slide-counter').textContent = (cur+1) + ' / ' + TOTAL;
+  document.getElementById('slide-num').textContent = (cur+1) + ' / ' + TOTAL;
+  document.getElementById('pbar-fill').style.width = ((cur+1)/TOTAL*100) + '%';
+  document.querySelectorAll('.tb-dot').forEach((d,i) => d.classList.toggle('active', i === cur));
+  document.getElementById('arrow-prev').disabled = cur === 0;
+  document.getElementById('arrow-next').disabled = cur === TOTAL-1;
+}
+
+function goTo(idx) {
+  if (animating || idx === cur || idx < 0 || idx >= TOTAL) return;
+  animating = true;
+
+  const from = document.getElementById('slide-' + cur);
+  const to   = document.getElementById('slide-' + idx);
+
+  from.classList.remove('entering');
+  from.classList.add('leaving');
+
+  setTimeout(() => {
+    from.classList.remove('active', 'leaving');
+    to.classList.add('active', 'entering');
+
+    // re-trigger entering animations on children
+    to.querySelectorAll('[class*="anim-"]').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+
+    cur = idx;
+    updateUI();
+
+    setTimeout(() => {
+      to.classList.remove('entering');
+      animating = false;
+    }, 600);
+  }, 380);
+}
+
+function nextSlide() { goTo(cur + 1); }
+function prevSlide() { goTo(cur - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 55) { dx < 0 ? nextSlide() : prevSlide(); }
+}, { passive: true });
+
+updateUI();
+
+// ── PARTICLE BG ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const particles = Array.from({ length: 55 }, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.5 + 0.3,
+  vx: (Math.random() - 0.5) * 0.3,
+  vy: (Math.random() - 0.5) * 0.3,
+  o: Math.random() * 0.4 + 0.1
+}));
+
+// Accent orbs
+const orbs = [
+  { x: window.innerWidth * 0.15, y: window.innerHeight * 0.25, r: 220, color: 'rgba(255,107,53,0.055)' },
+  { x: window.innerWidth * 0.82, y: window.innerHeight * 0.7,  r: 180, color: 'rgba(78,205,196,0.045)' },
+  { x: window.innerWidth * 0.5,  y: window.innerHeight * 0.5,  r: 160, color: 'rgba(155,89,182,0.03)' },
+];
+
+function drawBg() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  orbs.forEach(o => {
+    const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+    g.addColorStop(0, o.color);
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,190,255,${p.o})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+</script>
+</body>
+</html>
